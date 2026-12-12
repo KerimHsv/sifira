@@ -63,7 +63,7 @@ export default function OnboardingWizard({
       aria-modal="true"
       aria-label="Sifira 30 Saniyəlik Başlanğıc"
     >
-      <div className="relative w-full max-w-md rounded-[28px] border border-[#dcd9cf] bg-white p-6 text-[#111315] shadow-2xl">
+      <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-[24px] border border-[#dcd9cf] bg-white p-5 text-[#111315] shadow-2xl sm:rounded-[28px] sm:p-6">
         <button
           type="button"
           onClick={onClose}

@@ -861,7 +861,7 @@ export default function AppDashboardPage() {
     : "";
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f7f6f2] text-[#111315] pb-20 md:pb-0">
+    <div className="flex min-h-[100dvh] flex-col bg-[#f7f6f2] text-[#111315] pb-36 md:pb-0">
       {/* Sticky Frosted Glass Pill Navbar */}
       <header className="sticky top-0 z-40 border-b border-[#e6e4dd] bg-[#f7f6f2]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
@@ -1006,7 +1006,7 @@ export default function AppDashboardPage() {
         <PwaInstallBanner />
 
         {/* Personalized App Command Banner */}
-        <section className="relative overflow-hidden rounded-[26px] border border-[#e6e4dd] bg-white p-5 sm:p-6">
+        <section className="relative overflow-hidden rounded-[22px] border border-[#e6e4dd] bg-white p-4 sm:rounded-[26px] sm:p-6">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-20 right-0 h-56 w-80 opacity-60 blur-2xl"
@@ -1470,10 +1470,10 @@ export default function AppDashboardPage() {
         </div>
       </footer>
 
-      {/* Mobile Bottom Nav (5 clean tabs) */}
+      {/* Mobile Bottom Nav (5 clean tabs + iOS Safe Area) */}
       <nav
         aria-label="Mobil naviqasiya"
-        className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t border-[#e6e4dd] bg-white/95 px-1.5 py-2 backdrop-blur-xl md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t border-[#e6e4dd] bg-white/95 px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden"
       >
         {navItems.map((item) => (
           <button

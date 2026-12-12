@@ -243,7 +243,7 @@ export default function ProductTrailerModal({
         }
       `}</style>
 
-      <div className="relative w-full max-w-3xl overflow-hidden rounded-[28px] border border-[#dcd9cf] bg-[#f7f6f2] text-[#111315] shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+      <div className="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[24px] border border-[#dcd9cf] bg-[#f7f6f2] text-[#111315] shadow-[0_30px_80px_rgba(0,0,0,0.45)] sm:rounded-[28px]">
         {/* Top Story-Style Progress Bars */}
         <div className="grid grid-cols-5 gap-1.5 px-5 pt-4">
           {SCENES.map((s, i) => (
@@ -312,10 +312,10 @@ export default function ProductTrailerModal({
           </div>
         </div>
 
-        {/* Animated Scene Body */}
+        {/* Animated Scene Body (scrollable on short phones) */}
         <div
           key={index}
-          className="trailer-anim grid grid-cols-1 items-center gap-5 px-5 py-4 sm:px-7 sm:py-5 md:grid-cols-12"
+          className="trailer-anim grid flex-1 grid-cols-1 items-center gap-4 overflow-y-auto px-5 py-3 sm:gap-5 sm:px-7 sm:py-5 md:grid-cols-12"
         >
           {/* Left: Clear Azerbaijani Walkthrough */}
           <div className="space-y-3 md:col-span-7">

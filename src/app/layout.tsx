@@ -43,6 +43,11 @@ export const metadata: Metadata = {
   description:
     "Azərbaycan üçün AZN yuvarlaqlaşdırma, abunəlik idarəetməsi, ağıllı borc bağlama planı və yerli AI maliyyə köməkçisi.",
   manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Sifira",
+  },
   icons: {
     icon: "/icon.svg",
     apple: "/icon.svg",
@@ -53,6 +58,7 @@ export const viewport: Viewport = {
   themeColor: "#f7f6f2",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

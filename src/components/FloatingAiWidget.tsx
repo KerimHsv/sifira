@@ -167,13 +167,13 @@ export default function FloatingAiWidget({
   };
 
   return (
-    <div className="fixed right-4 bottom-24 z-50 flex flex-col items-end gap-3 md:right-6 md:bottom-6">
+    <div className="fixed right-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3 md:right-6 md:bottom-6">
       {/* Pop-up Chat Panel */}
       {open && (
         <div
           role="dialog"
           aria-label="Sifira AI Köməkçi"
-          className="flex h-[500px] max-h-[72vh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[26px] border border-[#dcd9cf] bg-white shadow-[0_24px_60px_-15px_rgba(17,19,21,0.22)] sm:w-[390px]"
+          className="fixed inset-x-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] flex h-[min(480px,70dvh)] flex-col overflow-hidden rounded-[24px] border border-[#dcd9cf] bg-white shadow-[0_24px_60px_-15px_rgba(17,19,21,0.28)] sm:static sm:h-[500px] sm:max-h-[72vh] sm:w-[390px] sm:rounded-[26px]"
         >
           {/* Header + Serious/Roast Mode Switcher */}
           <div className="border-b border-[#e6e4dd] px-4 py-3">
@@ -323,9 +323,9 @@ export default function FloatingAiWidget({
         </div>
       )}
 
-      {/* Speech Bubble Above Icon ("Salam, sualın var?") */}
+      {/* Speech Bubble Above Icon ("Salam, sualın var?") — hidden on tiny phones to prevent overlap */}
       {!open && showBubble && (
-        <div className="relative flex items-center gap-2 rounded-2xl border border-[#0f5132]/30 bg-white/95 py-2 pr-2.5 pl-3.5 text-xs font-medium text-[#111315] shadow-[0_12px_28px_-8px_rgba(17,19,21,0.18)] backdrop-blur-xl">
+        <div className="relative hidden items-center gap-2 rounded-2xl border border-[#0f5132]/30 bg-white/95 py-2 pr-2.5 pl-3.5 text-xs font-medium text-[#111315] shadow-[0_12px_28px_-8px_rgba(17,19,21,0.18)] backdrop-blur-xl sm:flex">
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -355,7 +355,7 @@ export default function FloatingAiWidget({
         aria-label={open ? "AI Köməkçini bağla" : "AI Köməkçini aç"}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="group relative flex h-14 w-14 items-center justify-center rounded-full border border-[#0f5132]/50 bg-white shadow-[0_14px_34px_-6px_rgba(16,185,129,0.5)] transition duration-200 hover:scale-105 hover:border-emerald-300 active:scale-95"
+        className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-[#0f5132]/50 bg-white shadow-[0_12px_28px_-6px_rgba(15,81,50,0.4)] transition duration-200 hover:scale-105 active:scale-95 sm:h-14 sm:w-14"
       >
         {open ? (
           <X className="h-5 w-5 text-[#0f5132]" />

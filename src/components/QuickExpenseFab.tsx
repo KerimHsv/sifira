@@ -68,9 +68,9 @@ export default function QuickExpenseFab({
   return (
     <>
       {toast && (
-        <div className="fixed bottom-32 left-4 z-50 flex items-center gap-2 rounded-full border border-[#0f5132]/30 bg-[#0f5132] px-4 py-2 text-xs font-semibold text-white shadow-lg md:bottom-20">
-          <Sparkles className="h-3.5 w-3.5 text-emerald-200" />
-          {toast}
+        <div className="fixed bottom-[calc(8.5rem+env(safe-area-inset-bottom))] left-3 right-3 z-50 flex items-center justify-center gap-2 rounded-full border border-[#0f5132]/30 bg-[#0f5132] px-4 py-2 text-xs font-semibold text-white shadow-lg sm:right-auto md:bottom-20 md:left-6">
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-emerald-200" />
+          <span className="truncate">{toast}</span>
         </div>
       )}
 
@@ -79,7 +79,7 @@ export default function QuickExpenseFab({
         type="button"
         onClick={() => setOpen(true)}
         title="4 saniyəyə xərc yaz"
-        className="fixed bottom-20 left-3 z-40 inline-flex items-center gap-1.5 rounded-full bg-[#111315] px-3.5 py-2.5 text-xs font-bold text-white shadow-[0_10px_28px_rgba(17,19,21,0.22)] transition hover:bg-[#0f5132] md:bottom-6 md:left-6"
+        className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-3 z-40 inline-flex items-center gap-1.5 rounded-full bg-[#111315] px-3.5 py-2.5 text-xs font-bold text-white shadow-[0_10px_28px_rgba(17,19,21,0.22)] transition hover:bg-[#0f5132] md:bottom-6 md:left-6"
       >
         <Plus className="h-4 w-4" />
         Xərc yaz
@@ -92,7 +92,7 @@ export default function QuickExpenseFab({
           aria-modal="true"
           aria-label="Sürətli Xərc Yaz"
         >
-          <div className="w-full max-w-md rounded-[26px] border border-[#dcd9cf] bg-white p-5 text-[#111315] shadow-2xl">
+          <div className="max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-[26px] border border-[#dcd9cf] bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#111315] shadow-2xl sm:pb-5">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold">4 Saniyəyə Xərc Yaz</h3>
