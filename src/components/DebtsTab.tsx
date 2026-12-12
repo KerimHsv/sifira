@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { FREE_MAX_DEBTS } from "@/lib/subscriptionPlan";
 import { Debt, DebtType, PaymentRecord } from "@/lib/types";
+import PersonalLoansSection from "@/components/PersonalLoansSection";
 import {
   DEBT_TYPE_LABELS,
   LOCAL_BANKS,
@@ -69,6 +70,8 @@ export default function DebtsTab({
   const [dueDay, setDueDay] = useState("15");
   const [creditLimit, setCreditLimit] = useState("");
   const [promoEndDate, setPromoEndDate] = useState("");
+  const [paidMonths, setPaidMonths] = useState("");
+  const [totalMonths, setTotalMonths] = useState("");
 
   // Search & filter
   const [searchQuery, setSearchQuery] = useState("");
@@ -124,6 +127,8 @@ export default function DebtsTab({
     setDueDay("15");
     setCreditLimit("");
     setPromoEndDate("");
+    setPaidMonths("");
+    setTotalMonths("");
     setShowForm(false);
   };
 
@@ -138,6 +143,8 @@ export default function DebtsTab({
     setDueDay(String(d.dueDay));
     setCreditLimit(d.creditLimit ? String(d.creditLimit) : "");
     setPromoEndDate(d.promoEndDate || "");
+    setPaidMonths(d.paidMonths !== undefined ? String(d.paidMonths) : "");
+    setTotalMonths(d.totalMonths !== undefined ? String(d.totalMonths) : "");
     setShowForm(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -149,6 +156,8 @@ export default function DebtsTab({
     const minP = parseFloat(minPayment);
     const day = parseInt(dueDay, 10);
     const limitVal = parseFloat(creditLimit);
+    const paidM = parseInt(paidMonths, 10);
+    const totalM = parseInt(totalMonths, 10);
 
     if (!name.trim() || !Number.isFinite(bal) || bal <= 0) return;
 
@@ -164,6 +173,8 @@ export default function DebtsTab({
       creditLimit:
         Number.isFinite(limitVal) && limitVal > 0 ? limitVal : undefined,
       promoEndDate: promoEndDate || undefined,
+      paidMonths: Number.isFinite(paidM) && paidM >= 0 ? paidM : undefined,
+      totalMonths: Number.isFinite(totalM) && totalM > 0 ? totalM : undefined,
     };
 
     if (editingId) {
@@ -399,6 +410,36 @@ export default function DebtsTab({
                 className="w-full rounded-xl border border-[#e6e4dd] bg-[#f7f6f2] px-3 py-2 text-sm text-[#111315] outline-none focus:border-[#0f5132]"
               />
             </div>
+
+            <div>
+              <label className="mb-1 block text-xs text-[#57534e]">
+                Taksit: Ödənilib (ay)
+              </label>
+              <input
+                type="number"
+                min="0"
+                max="120"
+                value={paidMonths}
+                onChange={(e) => setPaidMonths(e.target.value)}
+                placeholder="Məs: 4"
+                className="w-full rounded-xl border border-[#e6e4dd] bg-[#f7f6f2] px-3 py-2 text-sm text-[#111315] outline-none focus:border-[#0f5132]"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs text-[#57534e]">
+                Taksit: Cəmi müddət (ay)
+              </label>
+              <input
+                type="number"
+                min="1"
+                max="120"
+                value={totalMonths}
+                onChange={(e) => setTotalMonths(e.target.value)}
+                placeholder="Məs: 12"
+                className="w-full rounded-xl border border-[#e6e4dd] bg-[#f7f6f2] px-3 py-2 text-sm text-[#111315] outline-none focus:border-[#0f5132]"
+              />
+            </div>
           </div>
 
           <div className="mt-4 flex items-center justify-end gap-3">
@@ -498,6 +539,13 @@ export default function DebtsTab({
             const promoDays = d.promoEndDate
               ? getDaysUntilRenewal(d.promoEndDate)
               : null;
+            const isHybridCard =
+              d.type === "taksit" &&
+              /Kapital Bank|ABB|LeoBank|Unibank/i.test(d.bank);
+            const remainingTaksit =
+              d.totalMonths && d.totalMonths > 0
+                ? Math.max(0, d.totalMonths - (d.paidMonths ?? 0))
+                : null;
 
             return (
               <div
@@ -538,6 +586,13 @@ export default function DebtsTab({
                       {promoDays <= 0
                         ? "bu gün son!"
                         : `${promoDays} gün qaldı`}
+                    </div>
+                  )}
+
+                  {remainingTaksit !== null && d.totalMonths && (
+                    <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#0f5132]/20 bg-[#eef6f1] px-2.5 py-1 text-[11px] font-semibold text-[#0f5132]">
+                      📅 {d.totalMonths} aydan {d.paidMonths ?? 0}-ü ödənilib ·{" "}
+                      {remainingTaksit} ay qalıb
                     </div>
                   )}
 
@@ -586,7 +641,7 @@ export default function DebtsTab({
                           {utilization}% istifadə olunub
                         </span>
                       </div>
-                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#eceae3]">
                         <div
                           className={`h-full rounded-full ${
                             utilization >= 70
@@ -599,6 +654,14 @@ export default function DebtsTab({
                         />
                       </div>
                     </div>
+                  )}
+
+                  {isHybridCard && (
+                    <p className="mt-2.5 rounded-lg border border-[#e6e4dd] bg-[#f7f6f2] px-2.5 py-1.5 text-[11px] text-[#57534e]">
+                      💡 <strong className="text-[#111315]">Hibrid kart ipucu:</strong>{" "}
+                      Nağdsız ödə (17.5% ƏDV Geri Al) · Kredit limitindən nağd
+                      çıxarma / P2P etmə (komissiya + dərhal faiz işləyir).
+                    </p>
                   )}
                 </div>
 
@@ -756,6 +819,9 @@ export default function DebtsTab({
           )}
         </div>
       )}
+
+      {/* Dost / Qohum Borcu (2-way Personal Loans Tracker) */}
+      <PersonalLoansSection />
 
       {/* Payment History Log */}
       <div className="rounded-[24px] border border-[#e6e4dd] bg-white p-5">

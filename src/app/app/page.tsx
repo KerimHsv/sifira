@@ -54,6 +54,9 @@ import PaydayModal from "@/components/PaydayModal";
 import ShareCardModal from "@/components/ShareCardModal";
 import PricingModal from "@/components/PricingModal";
 import WhatIfModal from "@/components/WhatIfModal";
+import PwaInstallBanner from "@/components/PwaInstallBanner";
+import QuickExpenseFab from "@/components/QuickExpenseFab";
+import OnboardingWizard from "@/components/OnboardingWizard";
 import {
   DEFAULT_PLAN_STATE,
   LIFETIME_PRICE_AZN,
@@ -140,6 +143,8 @@ export default function AppDashboardPage() {
   const [payoffThreshold, setPayoffThreshold] = useState<number>(20);
   const [strategy, setStrategy] = useState<PayoffStrategy>("avalanche");
   const [extraMonthly, setExtraMonthly] = useState<number>(50);
+  const [cashbackMonthly, setCashbackMonthly] = useState<number>(35);
+  const [onboardingOpen, setOnboardingOpen] = useState<boolean>(false);
   const [isDemoMode, setIsDemoMode] = useState<boolean>(true);
   const [dbConnected, setDbConnected] = useState<boolean>(false);
   const [user, setUser] = useState<SessionUser | null>(null);
@@ -256,6 +261,8 @@ export default function AppDashboardPage() {
             setStrategy(parsed.strategy);
           if (typeof parsed.extraMonthly === "number")
             setExtraMonthly(parsed.extraMonthly);
+          if (typeof parsed.cashbackMonthly === "number")
+            setCashbackMonthly(parsed.cashbackMonthly);
           if (typeof parsed.isDemoMode === "boolean")
             setIsDemoMode(parsed.isDemoMode);
           if (parsed.planState && typeof parsed.planState.tier === "string") {
@@ -270,6 +277,18 @@ export default function AppDashboardPage() {
 
     loadInitial();
   }, [authLoaded, storageKey]);
+
+  // Show 30-second onboarding wizard once for new visitors in demo mode
+  useEffect(() => {
+    if (!hydrated || !isDemoMode) return;
+    try {
+      if (!localStorage.getItem("sifira_onboarded_v1")) {
+        setOnboardingOpen(true);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [hydrated, isDemoMode]);
 
   // Live poll for incoming Apple Pay / Android MacroDroid webhook transactions
   useEffect(() => {
@@ -334,6 +353,7 @@ export default function AppDashboardPage() {
       payoffThreshold,
       strategy,
       extraMonthly,
+      cashbackMonthly,
       isDemoMode,
       planState,
     };
@@ -383,6 +403,7 @@ export default function AppDashboardPage() {
     payoffThreshold,
     strategy,
     extraMonthly,
+    cashbackMonthly,
     isDemoMode,
     planState,
     dbConnected,
@@ -424,10 +445,17 @@ export default function AppDashboardPage() {
     () =>
       comparePayoffPlans(
         debts,
-        extraMonthly + roundUpTotal + redirectedSubsMonthly,
+        extraMonthly + cashbackMonthly + roundUpTotal + redirectedSubsMonthly,
         strategy
       ),
-    [debts, extraMonthly, roundUpTotal, redirectedSubsMonthly, strategy]
+    [
+      debts,
+      extraMonthly,
+      cashbackMonthly,
+      roundUpTotal,
+      redirectedSubsMonthly,
+      strategy,
+    ]
   );
 
   const safeToSpend = useMemo(
@@ -962,6 +990,9 @@ export default function AppDashboardPage() {
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+        {/* PWA Home-Screen Install Banner (Android/iOS) */}
+        <PwaInstallBanner />
+
         {/* Personalized App Command Banner */}
         <section className="relative overflow-hidden rounded-[26px] border border-[#e6e4dd] bg-white p-5 sm:p-6">
           <div
@@ -1064,6 +1095,8 @@ export default function AppDashboardPage() {
             setStrategy={setStrategy}
             extraMonthly={extraMonthly}
             setExtraMonthly={setExtraMonthly}
+            cashbackMonthly={cashbackMonthly}
+            setCashbackMonthly={setCashbackMonthly}
             roundUpTotal={roundUpTotal}
             roundUpStep={roundUpStep}
             payoffThreshold={payoffThreshold}
@@ -1298,6 +1331,45 @@ export default function AppDashboardPage() {
         debtFree={debtFreeDate}
         interestSaved={comparison.interestSaved}
         monthsSaved={comparison.monthsSaved}
+      />
+
+      {/* 30-Second Onboarding Wizard */}
+      <OnboardingWizard
+        open={onboardingOpen}
+        onClose={() => {
+          setOnboardingOpen(false);
+          try {
+            localStorage.setItem("sifira_onboarded_v1", "1");
+          } catch {}
+        }}
+        onComplete={(income, firstDebt) => {
+          setMonthlyIncome(income);
+          if (firstDebt) {
+            setDebts([
+              {
+                ...firstDebt,
+                id: `debt-${Date.now()}`,
+              },
+            ]);
+            setIsDemoMode(false);
+            setLastPayoffNotice(
+              `İlk borcun ("${firstDebt.name}") və aylıq gəlirin (${formatAZN(
+                income
+              )}) qeyd edildi!`
+            );
+            setTimeout(() => setLastPayoffNotice(null), 5000);
+          }
+          setOnboardingOpen(false);
+          try {
+            localStorage.setItem("sifira_onboarded_v1", "1");
+          } catch {}
+        }}
+      />
+
+      {/* 1-Tap Quick Expense FAB (Bottom-Left) */}
+      <QuickExpenseFab
+        roundUpStep={roundUpStep}
+        onAddTransaction={handleAddTransaction}
       />
 
       {/* Floating Bottom-Right AI Assistant Widget */}

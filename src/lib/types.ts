@@ -17,6 +17,8 @@ export interface Debt {
   dueDay: number; // 1-28
   creditLimit?: number; // Optional credit limit for utilization %
   promoEndDate?: string; // Optional 0% grace/promo expiry YYYY-MM-DD
+  paidMonths?: number; // Optional taksit paid months (e.g. 4 of 12)
+  totalMonths?: number; // Optional taksit total months (e.g. 12)
 }
 
 export interface Transaction {

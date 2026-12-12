@@ -1,18 +1,25 @@
 {
-  "name": "Sifira — Borcunu Sıfıra Endir",
+  "name": "Sifira — Borclarını Sıfıra Endir",
   "short_name": "Sifira",
-  "description": "Azərbaycan üçün AZN yuvarlaqlaşdırma, ağıllı borc bağlama və AI maliyyə köməkçisi tətbiqi.",
-  "start_url": "/",
+  "description": "Azərbaycan üçün ağıllı borc bağlama planı, abunəlik izləmə, Avto-Kart və yerli AI maliyyə köməkçisi.",
+  "start_url": "/app",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#10b981",
-  "orientation": "portrait-primary",
+  "background_color": "#f7f6f2",
+  "theme_color": "#0f5132",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/3d/target.png",
+      "sizes": "500x500",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

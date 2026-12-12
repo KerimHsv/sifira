@@ -23,6 +23,7 @@ export const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
 };
 
 export const SUBSCRIPTION_CATEGORIES = [
+  "Kommunal & Ev",
   "Əyləncə & Musiqi",
   "Süni İntellekt",
   "Bulud & Yaddaş",
@@ -107,6 +108,54 @@ export const POPULAR_SUBSCRIPTION_PRESETS: SubscriptionPreset[] = [
     currency: "AZN",
     billingCycle: "monthly",
   },
+  {
+    name: "Azərişıq",
+    planName: "Aylıq təxmini",
+    category: "Kommunal & Ev",
+    price: 35,
+    currency: "AZN",
+    billingCycle: "monthly",
+  },
+  {
+    name: "Azəriqaz",
+    planName: "Qış / Smart-kart",
+    category: "Kommunal & Ev",
+    price: 45,
+    currency: "AZN",
+    billingCycle: "monthly",
+  },
+  {
+    name: "Azərsu",
+    planName: "Aylıq",
+    category: "Kommunal & Ev",
+    price: 12,
+    currency: "AZN",
+    billingCycle: "monthly",
+  },
+  {
+    name: "Ev İnterneti (CityNet/KATV)",
+    planName: "Fiber",
+    category: "Kommunal & Ev",
+    price: 25,
+    currency: "AZN",
+    billingCycle: "monthly",
+  },
+  {
+    name: "MTK / Bina Komendant",
+    planName: "Aylıq",
+    category: "Kommunal & Ev",
+    price: 30,
+    currency: "AZN",
+    billingCycle: "monthly",
+  },
+  {
+    name: "Ev Kirayəsi",
+    planName: "Aylıq",
+    category: "Kommunal & Ev",
+    price: 450,
+    currency: "AZN",
+    billingCycle: "monthly",
+  },
 ];
 
 export function convertToAZN(amount: number, currency: CurrencyCode): number {
@@ -159,7 +208,7 @@ export const DEBT_TYPE_LABELS: Record<Debt["type"], string> = {
   istehlak: "İstehlak krediti",
   avtomobil: "Avtomobil krediti",
   ipoteka: "İpoteka",
-  lombard: "Lombard",
+  lombard: "Qızıl-Lombard krediti",
   sexsi: "Şəxsi borc",
 };
 

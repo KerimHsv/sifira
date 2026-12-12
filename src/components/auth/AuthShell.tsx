@@ -384,12 +384,22 @@ export default function AuthShell({ mode }: AuthShellProps) {
               </div>
 
               <div>
-                <label
-                  htmlFor="auth-password"
-                  className="mb-1.5 block text-xs font-medium text-[#44403c]"
-                >
-                  Şifrə
-                </label>
+                <div className="mb-1.5 flex items-center justify-between">
+                  <label
+                    htmlFor="auth-password"
+                    className="block text-xs font-medium text-[#44403c]"
+                  >
+                    Şifrə
+                  </label>
+                  {!isRegister && (
+                    <Link
+                      href="/forgot-password"
+                      className="text-[11px] font-semibold text-[#0f5132] hover:underline"
+                    >
+                      Şifrəni unutdum?
+                    </Link>
+                  )}
+                </div>
                 <div className="relative">
                   <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#78716c]" />
                   <input

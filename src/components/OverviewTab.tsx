@@ -34,6 +34,8 @@ interface OverviewTabProps {
   setStrategy: (s: PayoffStrategy) => void;
   extraMonthly: number;
   setExtraMonthly: (v: number) => void;
+  cashbackMonthly: number;
+  setCashbackMonthly: (v: number) => void;
   roundUpTotal: number;
   roundUpStep: number;
   payoffThreshold: number;
@@ -58,6 +60,8 @@ export default function OverviewTab({
   setStrategy,
   extraMonthly,
   setExtraMonthly,
+  cashbackMonthly,
+  setCashbackMonthly,
   roundUpTotal,
   roundUpStep,
   payoffThreshold,
@@ -296,7 +300,14 @@ export default function OverviewTab({
           </p>
           <p className="mt-1 text-xs text-[#57534e]">
             Üstəlik hər ay əlavə: +
-            {formatAZN(extraMonthly + roundUpTotal + redirectedSubsMonthly)}
+            {formatAZN(
+              extraMonthly + cashbackMonthly + roundUpTotal + redirectedSubsMonthly
+            )}
+            {cashbackMonthly > 0 && (
+              <span className="ml-1 text-[#0f5132]">
+                (ƏDV/keşbek +{formatAZN(cashbackMonthly)})
+              </span>
+            )}
             {redirectedSubsMonthly > 0 && (
               <span className="ml-1 text-[#0f5132]">
                 (dayandırılan abunəlikdən +{formatAZN(redirectedSubsMonthly)})
@@ -556,6 +567,34 @@ export default function OverviewTab({
                 <span>0 ₼</span>
                 <span>250 ₼</span>
                 <span>500 ₼</span>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-[#0f5132]/20 bg-[#f3f9f6] p-3">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-[#14532d]">
+                  ƏDV Geri Al (17.5%) + Keşbek Boost
+                </span>
+                <span className="font-bold text-[#0f5132]">
+                  +{formatAZN(cashbackMonthly)}/ay
+                </span>
+              </div>
+              <p className="mt-0.5 text-[11px] text-[#57534e]">
+                Nağdsız alış-verişdən qayıdan ƏDV və bank keşbekini borca yönəlt
+              </p>
+              <input
+                type="range"
+                min={0}
+                max={200}
+                step={5}
+                value={cashbackMonthly}
+                onChange={(e) => setCashbackMonthly(Number(e.target.value))}
+                className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#dcebe3] accent-[#0f5132]"
+              />
+              <div className="mt-1 flex justify-between text-[10px] text-[#57534e]">
+                <span>0 ₼</span>
+                <span>100 ₼</span>
+                <span>200 ₼</span>
               </div>
             </div>
           </div>

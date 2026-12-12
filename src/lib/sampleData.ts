@@ -99,6 +99,8 @@ export const INITIAL_DEBTS: Debt[] = [
     dueDay: 10,
     creditLimit: 2000,
     promoEndDate: daysFromToday(6),
+    paidMonths: 4,
+    totalMonths: 12,
   },
   {
     id: "debt-2",
@@ -164,6 +166,13 @@ export function getInitialGoals(): SavingsGoal[] {
       targetAmount: 2200,
       currentAmount: 730,
       deadline: daysFromToday(240),
+    },
+    {
+      id: "goal-4",
+      name: "Toy / Xeyir-Şər & Bayram Fondu",
+      targetAmount: 800,
+      currentAmount: 250,
+      deadline: daysFromToday(90),
     },
   ];
 }
