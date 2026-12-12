@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Lock, Send, Sparkles, User, X } from "lucide-react";
+import { Send, Sparkles, User, X } from "lucide-react";
 import { FREE_MAX_AI_PER_DAY } from "@/lib/subscriptionPlan";
 import {
   ChatMessage,
@@ -225,20 +225,13 @@ export default function FloatingAiWidget({
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  if (!isPro) {
-                    onOpenPricing();
-                    return;
-                  }
-                  setTone("roast");
-                }}
+                onClick={() => setTone("roast")}
                 className={`inline-flex items-center justify-center gap-1 rounded-full py-1 transition ${
-                  tone === "roast" && isPro
+                  tone === "roast"
                     ? "bg-[#111315] text-white"
                     : "text-[#57534e] hover:text-[#111315]"
                 }`}
               >
-                {!isPro && <Lock className="h-3 w-3 text-[#b45309]" />}
                 🔥 Danla Məni (Roast)
               </button>
             </div>

@@ -124,17 +124,18 @@ export default function PricingModal({
         <div className="pr-10">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#0f5132]/25 bg-[#eef6f1] px-3 py-1 text-[11px] font-semibold text-[#0f5132]">
             <Sparkles className="h-3.5 w-3.5" />
-            {TRIAL_DAYS} gün pulsuz sınaq · Kart tələb etmir · Abunəlikdə 0 reklam
+            {TRIAL_DAYS} gün pulsuz sınaq · Kart tələb etmir · 0 reklam
           </div>
           <h2
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
             className="mt-3 text-2xl font-bold tracking-tight text-[#111315] sm:text-3xl"
           >
-            Bütün statistikaları aç, reklamsız işlət
+            Bütün statistikaları və avto-funksiyaları aç
           </h2>
           <p className="mt-1.5 text-xs text-[#57534e] sm:text-sm">
-            Pulsuz planda əsas borc siyahısı açıqdır, amma qrafiklər və
-            statistikalar bağlıdır. İstənilən vaxt 1 kliklə ləğv edə bilərsən.
+            Pulsuz planda 4 borca və 5 abunəliyə qədər reklamsız başla. Tam
+            qrafiklər, Avto-Kart və Telegram xatırlatması üçün {TRIAL_DAYS} gün
+            pulsuz sına.
           </p>
         </div>
 
@@ -144,13 +145,13 @@ export default function PricingModal({
             <div>
               <p className="text-sm font-semibold text-[#111315]">
                 {effectivePlan.trialExpired
-                  ? "3 günlük sınaq müddətin bitib"
+                  ? `${TRIAL_DAYS} günlük sınaq müddətin bitib`
                   : `Əvvəlcə ${TRIAL_DAYS} gün tam pulsuz sına!`}
               </p>
               <p className="mt-0.5 text-xs text-[#44403c]">
                 {effectivePlan.trialExpired
-                  ? "Bütün qrafiklər, Maliyyə Sağlamlıq Balı və reklamsız istifadə üçün aşağıdan plan seç."
-                  : "Kart məlumatı vermədən bütün statistikaları, qrafikləri aç və reklamları dərhal yığışdır."}
+                  ? "Bütün qrafiklər, Avto-Kart, Telegram xatırlatması və PDF hesabat üçün aşağıdan plan seç."
+                  : "Kart məlumatı vermədən 14 gün boyunca bütün qrafikləri, Avto-Kart və Telegram xatırlatmasını tam pulsuz yoxla."}
               </p>
             </div>
             {!effectivePlan.trialUsed && (
@@ -198,11 +199,11 @@ export default function PricingModal({
               <ul className="mt-4 space-y-2 text-xs text-[#44403c]">
                 <li className="flex items-center gap-2">
                   <Check className="h-3.5 w-3.5 shrink-0 text-[#0f5132]" />
-                  Maks. 2 borc və 3 abunəlik
+                  Maks. 4 borc və 5 abunəlik (0 reklam)
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-3.5 w-3.5 shrink-0 text-[#0f5132]" />
-                  Əllə xərc qeydi + gündə 3 AI sual
+                  Əllə xərc + gündə 3 AI sual (Danla Məni daxil!)
                 </li>
                 <li className="flex items-center gap-2 text-[#78716c]">
                   <Lock className="h-3.5 w-3.5 shrink-0 text-[#78716c]" />
@@ -210,7 +211,7 @@ export default function PricingModal({
                 </li>
                 <li className="flex items-center gap-2 text-[#78716c]">
                   <Lock className="h-3.5 w-3.5 shrink-0 text-[#78716c]" />
-                  Reklam bölməsi göstərilir
+                  Aylıq PDF, Excel və Ailə (2 nəfər) bağlıdır
                 </li>
               </ul>
             </div>
@@ -447,7 +448,7 @@ export default function PricingModal({
 
         <div className="mt-4 rounded-xl border border-[#e6e4dd] bg-[#f7f6f2] px-4 py-3 text-[11px] leading-relaxed text-[#57534e]">
           <strong className="text-[#111315]">Yenilənmə və ləğv şərtləri:</strong>{" "}
-          3 günlük sınaq kartsızdır və bitdikdə avtomatik pul çıxılmır. Aylıq
+          {TRIAL_DAYS} günlük sınaq kartsızdır və bitdikdə avtomatik pul çıxılmır. Aylıq
           Premium ({MONTHLY_PRICE_AZN.toFixed(2)} ₼/ay) hər 30 gündən bir
           yenilənir və istənilən vaxt 1 kliklə ləğv edilə bilər. Ömürlük Pro (
           {LIFETIME_PRICE_AZN.toFixed(2)} ₼) birdəfəlikdir, təkrar çıxılma

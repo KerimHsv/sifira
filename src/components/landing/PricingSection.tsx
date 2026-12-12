@@ -13,8 +13,8 @@ export default function PricingSection() {
             style={{ fontFamily: "'JetBrains Mono', monospace" }}
             className="inline-flex items-center gap-1.5 rounded-full border border-[#0f5132]/25 bg-[#eef6f1] px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-[#0f5132]"
           >
-            <Sparkles className="h-3.5 w-3.5" />3 gün pulsuz sınaq · Kart tələb
-            etmir
+            <Sparkles className="h-3.5 w-3.5" />14 gün pulsuz sınaq · Kart tələb
+            etmir · 0 reklam
           </span>
           <h2
             style={{
@@ -36,8 +36,8 @@ export default function PricingSection() {
             </em>
           </h2>
           <p className="mt-3 text-sm text-[#57534e] sm:text-base">
-            Pulsuz başla, 3 gün bütün statistikaları pulsuz sına. Abunə olduqda
-            heç bir reklam göstərilmir.
+            Pulsuz planda 4 borca qədər reklamsız başla, 14 gün bütün Pro
+            funksiyaları kartsız pulsuz sına.
           </p>
         </div>
 
@@ -59,11 +59,11 @@ export default function PricingSection() {
               <ul className="mt-6 space-y-2.5 text-sm text-[#44403c]">
                 <li className="flex items-center gap-2.5">
                   <Check className="h-4 w-4 shrink-0 text-[#0f5132]" />
-                  Maks. 2 borc və 3 abunəlik
+                  Maks. 4 borc və 5 abunəlik (0 reklam)
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Check className="h-4 w-4 shrink-0 text-[#0f5132]" />
-                  Əllə xərc qeydi + gündə 3 AI sual
+                  Əllə xərc + gündə 3 AI sual (Danla Məni daxil!)
                 </li>
                 <li className="flex items-center gap-2.5 text-[#78716c]">
                   <Lock className="h-4 w-4 shrink-0 text-[#78716c]" />
@@ -71,7 +71,7 @@ export default function PricingSection() {
                 </li>
                 <li className="flex items-center gap-2.5 text-[#78716c]">
                   <Lock className="h-4 w-4 shrink-0 text-[#78716c]" />
-                  Reklam göstərilir
+                  Aylıq PDF, Excel və Ailə (2 nəfər) bağlıdır
                 </li>
               </ul>
             </div>
@@ -92,7 +92,7 @@ export default function PricingSection() {
                   Aylıq Premium
                 </span>
                 <span className="rounded-full bg-[#dff0e7] px-2.5 py-0.5 text-[11px] font-bold text-[#0f5132]">
-                  3 gün pulsuz sınaq
+                  14 gün pulsuz sınaq
                 </span>
               </div>
               <div className="mt-3 flex items-baseline gap-1.5">
@@ -129,7 +129,7 @@ export default function PricingSection() {
               href="/register"
               className="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-[#0f5132] py-3 text-xs font-bold text-white transition hover:bg-[#0b3d26]"
             >
-              3 gün pulsuz sınağa başla
+              14 gün pulsuz sınağa başla
             </Link>
           </div>
 
@@ -186,7 +186,7 @@ export default function PricingSection() {
 
         <p className="mx-auto mt-6 max-w-3xl text-center text-xs leading-relaxed text-[#78716c]">
           <strong>Şəffaf yenilənmə şərtləri:</strong> Bütün qiymətlər AZN ilə və
-          vergilər daxil göstərilib. 3 günlük sınaq kartsızdır. Aylıq plan
+          vergilər daxil göstərilib. 14 günlük sınaq kartsızdır. Aylıq plan
           istənilən vaxt 1 kliklə ləğv olunur, Ömürlük planda təkrar çıxılma
           yoxdur.{" "}
           <Link href="/refund" className="font-semibold text-[#0f5132] hover:underline">

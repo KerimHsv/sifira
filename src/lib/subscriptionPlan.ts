@@ -6,12 +6,12 @@ export interface PlanState {
   activatedAt: string | null;
 }
 
-export const TRIAL_DAYS = 3;
+export const TRIAL_DAYS = 14;
 export const MONTHLY_PRICE_AZN = 4.99;
 export const LIFETIME_PRICE_AZN = 49.99;
 
-export const FREE_MAX_DEBTS = 2;
-export const FREE_MAX_SUBS = 3;
+export const FREE_MAX_DEBTS = 4;
+export const FREE_MAX_SUBS = 5;
 export const FREE_MAX_AI_PER_DAY = 3;
 
 export interface EffectivePlanInfo {

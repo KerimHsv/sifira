@@ -54,7 +54,6 @@ import PaydayModal from "@/components/PaydayModal";
 import ShareCardModal from "@/components/ShareCardModal";
 import PricingModal from "@/components/PricingModal";
 import WhatIfModal from "@/components/WhatIfModal";
-import FreeAdBanner from "@/components/FreeAdBanner";
 import {
   DEFAULT_PLAN_STATE,
   LIFETIME_PRICE_AZN,
@@ -467,7 +466,7 @@ export default function AppDashboardPage() {
     if (tier === "trial") {
       if (planState.trialStartedAt) {
         setLastPayoffNotice(
-          "3 günlük pulsuz sınaq müddətini artıq istifadə etmisən."
+          `${TRIAL_DAYS} günlük pulsuz sınaq müddətini artıq istifadə etmisən.`
         );
         setTimeout(() => setLastPayoffNotice(null), 5000);
         return;
@@ -478,7 +477,7 @@ export default function AppDashboardPage() {
         activatedAt: now,
       });
       setLastPayoffNotice(
-        `${TRIAL_DAYS} günlük pulsuz sınaq aktiv oldu! Bütün statistikalar açıldı və reklamlar yığışdırıldı.`
+        `${TRIAL_DAYS} günlük pulsuz sınaq aktiv oldu! Bütün statistikalar, Avto-Kart və Telegram xatırlatması açıldı.`
       );
     } else {
       setPlanState((prev) => ({
@@ -963,11 +962,6 @@ export default function AppDashboardPage() {
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-        {/* Free Plan Ad Banner — completely hidden when Trial / Monthly / Lifetime is active */}
-        {!effectivePlan.isAdFree && (
-          <FreeAdBanner onOpenPricing={() => setPricingOpen(true)} />
-        )}
-
         {/* Personalized App Command Banner */}
         <section className="relative overflow-hidden rounded-[26px] border border-[#e6e4dd] bg-white p-5 sm:p-6">
           <div
@@ -1268,6 +1262,7 @@ export default function AppDashboardPage() {
         monthsSaved={comparison.monthsSaved}
         interestSaved={comparison.interestSaved}
         completedChallenges={completedChallengeIds.length}
+        transactions={transactions}
       />
 
       {/* Settings, Profile & Export Modal */}

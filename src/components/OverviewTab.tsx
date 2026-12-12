@@ -101,6 +101,7 @@ export default function OverviewTab({
                 Bu Gün Rahat Xərcləyə Bilərsən
               </span>
               <span
+                suppressHydrationWarning
                 className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                   safeToSpend.status === "safe"
                     ? "bg-[#e8f4ee] text-[#0f5132]"
@@ -113,6 +114,7 @@ export default function OverviewTab({
               </span>
             </div>
             <p
+              suppressHydrationWarning
               style={{ fontVariantNumeric: "tabular-nums" }}
               className="mt-2 text-3xl font-extrabold text-[#111315]"
             >
