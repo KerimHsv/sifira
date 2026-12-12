@@ -8,6 +8,7 @@ import {
 import "./globals.css";
 import "../sections/SmallMachines/small-machines.css";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
@@ -76,6 +77,7 @@ export default function RootLayout({
       >
         {children}
         <CookieConsentBanner />
+        <Analytics />
       </body>
     </html>
   );
