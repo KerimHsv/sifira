@@ -1,0 +1,302 @@
+"use client";
+
+import React from "react";
+import { Check, Crown, Lock, Sparkles, X } from "lucide-react";
+import {
+  EffectivePlanInfo,
+  LIFETIME_PRICE_AZN,
+  MONTHLY_PRICE_AZN,
+  PlanTier,
+  TRIAL_DAYS,
+} from "@/lib/subscriptionPlan";
+
+interface PricingModalProps {
+  open: boolean;
+  onClose: () => void;
+  effectivePlan: EffectivePlanInfo;
+  onSelectPlan: (tier: PlanTier) => void;
+}
+
+export default function PricingModal({
+  open,
+  onClose,
+  effectivePlan,
+  onSelectPlan,
+}: PricingModalProps) {
+  if (!open) return null;
+
+  const handleChoose = (tier: PlanTier) => {
+    onSelectPlan(tier);
+    onClose();
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Sifira Planlar və Qiymətlər"
+    >
+      <div className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[28px] border border-[#dcd9cf] bg-white p-5 shadow-2xl sm:p-7">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Bağla"
+          className="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#e6e4dd] bg-[#f2f0ea] text-[#57534e] transition hover:bg-[#eceae3] hover:text-[#111315]"
+        >
+          <X className="h-4 w-4" />
+        </button>
+
+        {/* Header */}
+        <div className="pr-10">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#0f5132]/25 bg-[#eef6f1] px-3 py-1 text-[11px] font-semibold text-[#0f5132]">
+            <Sparkles className="h-3.5 w-3.5" />
+            {TRIAL_DAYS} gün pulsuz sınaq · Kart tələb etmir · Abunəlikdə 0 reklam
+          </div>
+          <h2
+            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+            className="mt-3 text-2xl font-bold tracking-tight text-[#111315] sm:text-3xl"
+          >
+            Bütün statistikaları aç, reklamsız işlət
+          </h2>
+          <p className="mt-1.5 text-xs text-[#57534e] sm:text-sm">
+            Pulsuz planda əsas borc siyahısı açıqdır, amma qrafiklər və
+            statistikalar bağlıdır. İstənilən vaxt 1 kliklə ləğv edə bilərsən.
+          </p>
+        </div>
+
+        {/* 3-Day Free Trial Highlight Strip */}
+        {!effectivePlan.isPro && (
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0f5132]/30 bg-gradient-to-r from-[#e8f4ee] via-[#f4f9f6] to-white p-4">
+            <div>
+              <p className="text-sm font-semibold text-[#111315]">
+                {effectivePlan.trialExpired
+                  ? "3 günlük sınaq müddətin bitib"
+                  : `Əvvəlcə ${TRIAL_DAYS} gün tam pulsuz sına!`}
+              </p>
+              <p className="mt-0.5 text-xs text-[#44403c]">
+                {effectivePlan.trialExpired
+                  ? "Bütün qrafiklər, Maliyyə Sağlamlıq Balı və reklamsız istifadə üçün aşağıdan plan seç."
+                  : "Kart məlumatı vermədən bütün statistikaları, qrafikləri aç və reklamları dərhal yığışdır."}
+              </p>
+            </div>
+            {!effectivePlan.trialUsed && (
+              <button
+                type="button"
+                onClick={() => handleChoose("trial")}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f5132] px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#0f5132]/15 transition hover:bg-[#0b3d26]"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                {TRIAL_DAYS} gün pulsuz başla
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* 3 Plan Cards */}
+        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {/* Free Tier */}
+          <div
+            className={`flex flex-col justify-between rounded-[22px] border p-5 ${
+              effectivePlan.tier === "free"
+                ? "border-[#c7c3b8] bg-[#f7f6f2]"
+                : "border-[#e6e4dd] bg-white"
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#57534e]">
+                  Pulsuz
+                </span>
+                {effectivePlan.tier === "free" && (
+                  <span className="rounded-full bg-[#eceae3] px-2 py-0.5 text-[10px] font-semibold text-[#1c1917]">
+                    Cari planın
+                  </span>
+                )}
+              </div>
+              <div className="mt-3 flex items-baseline gap-1">
+                <span className="text-3xl font-extrabold text-[#111315]">0 ₼</span>
+                <span className="text-xs text-[#78716c]">/ həmişə</span>
+              </div>
+              <p className="mt-1.5 text-xs text-[#57534e]">
+                Borclarını siyahılayıb başlamaq üçün əsas plan.
+              </p>
+
+              <ul className="mt-4 space-y-2 text-xs text-[#44403c]">
+                <li className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#0f5132]" />
+                  Maks. 2 borc və 3 abunəlik
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#0f5132]" />
+                  Əllə xərc qeydi + gündə 3 AI sual
+                </li>
+                <li className="flex items-center gap-2 text-[#78716c]">
+                  <Lock className="h-3.5 w-3.5 shrink-0 text-[#78716c]" />
+                  Statistikalar, Avto-Kart, Telegram Bot bağlıdır
+                </li>
+                <li className="flex items-center gap-2 text-[#78716c]">
+                  <Lock className="h-3.5 w-3.5 shrink-0 text-[#78716c]" />
+                  Reklam bölməsi göstərilir
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleChoose("free")}
+              disabled={effectivePlan.tier === "free"}
+              className="mt-5 w-full rounded-xl border border-[#e6e4dd] bg-[#f2f0ea] py-2.5 text-xs font-semibold text-[#44403c] transition hover:bg-[#eceae3] disabled:cursor-default disabled:opacity-50"
+            >
+              {effectivePlan.tier === "free"
+                ? "Hazırda aktivdir"
+                : "Pulsuz plana qayıt"}
+            </button>
+          </div>
+
+          {/* Monthly Premium — 4.99 AZN */}
+          <div
+            className={`flex flex-col justify-between rounded-[22px] border p-5 ${
+              effectivePlan.tier === "monthly"
+                ? "border-[#0f5132] bg-[#e8f4ee] ring-1 ring-[#0f5132]/30"
+                : "border-[#0f5132]/35 bg-[#f4f9f6]"
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#0f5132]">
+                  Aylıq Premium
+                </span>
+                {effectivePlan.tier === "monthly" ? (
+                  <span className="rounded-full bg-[#dff0e7] px-2 py-0.5 text-[10px] font-bold text-[#0f5132]">
+                    Aktivdir
+                  </span>
+                ) : (
+                  <span className="rounded-full bg-[#e8f4ee] px-2 py-0.5 text-[10px] font-semibold text-[#0f5132]">
+                    {TRIAL_DAYS} gün pulsuz
+                  </span>
+                )}
+              </div>
+              <div className="mt-3 flex items-baseline gap-1">
+                <span className="text-3xl font-extrabold text-[#111315]">
+                  {MONTHLY_PRICE_AZN.toFixed(2)} ₼
+                </span>
+                <span className="text-xs text-[#57534e]">/ ay</span>
+              </div>
+              <p className="mt-1.5 text-xs text-[#57534e]">
+                Bir kofe qiymətinə tam nəzarət və reklamsız təcrübə.
+              </p>
+
+              <ul className="mt-4 space-y-2 text-xs text-[#1c1917]">
+                <li className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#0f5132]" />
+                  <strong>0 reklam</strong> + Limitsiz borc &amp; abunəlik
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#0f5132]" />
+                  Bütün statistikalar, qrafiklər &amp; Aylıq PDF
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#0f5132]" />
+                  Avto-Kart (Apple Pay/SMS/PDF) + Telegram Bot
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#0f5132]" />
+                  Alsam Nə Olar?, Danla Məni AI + Ailə (2 nəfər)
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleChoose("monthly")}
+              disabled={effectivePlan.tier === "monthly"}
+              className="mt-5 w-full rounded-xl bg-[#0f5132] py-2.5 text-xs font-bold text-white transition hover:bg-[#0b3d26] disabled:cursor-default disabled:opacity-60"
+            >
+              {effectivePlan.tier === "monthly"
+                ? "Hazırda aktivdir"
+                : `Aylıq abunə ol (${MONTHLY_PRICE_AZN.toFixed(2)} ₼)`}
+            </button>
+          </div>
+
+          {/* Lifetime — 49.99 AZN */}
+          <div
+            className={`relative flex flex-col justify-between rounded-[22px] border p-5 ${
+              effectivePlan.tier === "lifetime"
+                ? "border-[#d97706] bg-[#fef8ec] ring-1 ring-amber-400/40"
+                : "border-[#d97706]/35 bg-gradient-to-b from-[#fef9ee] to-white"
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#b45309]">
+                  <Crown className="h-3.5 w-3.5" />
+                  Ömürlük
+                </span>
+                <span className="rounded-full bg-[#fef3c7] px-2 py-0.5 text-[10px] font-bold text-[#92400e]">
+                  {effectivePlan.tier === "lifetime" ? "Aktivdir" : "Ən sərfəli"}
+                </span>
+              </div>
+              <div className="mt-3 flex items-baseline gap-1">
+                <span className="text-3xl font-extrabold text-[#111315]">
+                  {LIFETIME_PRICE_AZN.toFixed(2)} ₼
+                </span>
+                <span className="text-xs text-[#92400e]">/ birdəfəlik</span>
+              </div>
+              <p className="mt-1.5 text-xs text-[#57534e]">
+                1 dəfə ödə, ömür boyu işlət — aylıq çıxılma yoxdur!
+              </p>
+
+              <ul className="mt-4 space-y-2 text-xs text-[#1c1917]">
+                <li className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#b45309]" />
+                  <strong>Ömürlük 0 reklam</strong>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#b45309]" />
+                  Aylıq Premium-dakı bütün statistikalar
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#b45309]" />
+                  Gələcəkdəki bütün yeni funksiyalar daxil
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#b45309]" />
+                  10 aylıq ödəniş qiymətinə ömürlük istifadə
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleChoose("lifetime")}
+              disabled={effectivePlan.tier === "lifetime"}
+              className="mt-5 w-full rounded-xl bg-[#111315] py-2.5 text-xs font-bold text-white transition hover:bg-[#27272a] disabled:cursor-default disabled:opacity-60"
+            >
+              {effectivePlan.tier === "lifetime"
+                ? "Ömürlük aktivdir"
+                : `Ömürlük al (${LIFETIME_PRICE_AZN.toFixed(2)} ₼)`}
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-4 rounded-xl border border-[#e6e4dd] bg-[#f7f6f2] px-4 py-3 text-[11px] leading-relaxed text-[#57534e]">
+          <strong className="text-[#111315]">Yenilənmə və ləğv şərtləri:</strong>{" "}
+          3 günlük sınaq kartsızdır və bitdikdə avtomatik pul çıxılmır. Aylıq
+          Premium ({MONTHLY_PRICE_AZN.toFixed(2)} ₼/ay) hər 30 gündən bir
+          yenilənir və istənilən vaxt 1 kliklə ləğv edilə bilər. Ömürlük Pro (
+          {LIFETIME_PRICE_AZN.toFixed(2)} ₼) birdəfəlikdir, təkrar çıxılma
+          yoxdur. Bütün ödənişli planlarda{" "}
+          <a
+            href="/refund"
+            target="_blank"
+            className="font-semibold text-[#0f5132] hover:underline"
+          >
+            7 iş günü ərzində tam geri ödəniş
+          </a>{" "}
+          hüququn var.
+        </div>
+      </div>
+    </div>
+  );
+}

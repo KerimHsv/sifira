@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Debt {
+  id           String   @id @default(cuid())
+  userId       String   @default("guest")
+  name         String
+  bank         String
+  type         String   @default("istehlak")
+  balance      Float
+  apr          Float    @default(0)
+  minPayment   Float
+  dueDay       Int      @default(15)
+  creditLimit  Float?
+  promoEndDate String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Transaction {
+  id        String   @id @default(cuid())
+  userId    String   @default("guest")
+  date      String
+  merchant  String
+  category  String   @default("Digər")
+  amount    Float
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model UserSettings {
+  userId          String   @id
+  roundUpStep     Float    @default(5)
+  payoffThreshold Float    @default(20)
+  strategy        String   @default("avalanche")
+  extraMonthly    Float    @default(50)
+  monthlyIncome   Float    @default(1850)
+  cashAssets      Float    @default(2400)
+  planTier        String   @default("free")
+  trialStartedAt  String?
+  planActivatedAt String?
+  updatedAt       DateTime @updatedAt
+}
+
+model PaymentRecord {
+  id        String   @id @default(cuid())
+  userId    String   @default("guest")
+  date      String
+  debtName  String
+  amount    Float
+  source    String   @default("manual")
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model SavingsGoal {
+  id            String   @id @default(cuid())
+  userId        String   @default("guest")
+  name          String
+  targetAmount  Float
+  currentAmount Float    @default(0)
+  deadline      String?
+  createdAt     DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Subscription {
+  id              String   @id @default(cuid())
+  userId          String   @default("guest")
+  name            String
+  planName        String   @default("Standart")
+  category        String   @default("Rəqəmsal")
+  price           Float
+  currency        String   @default("AZN")
+  billingCycle    String   @default("monthly")
+  nextBillingDate String
+  status          String   @default("active")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId])
+}
