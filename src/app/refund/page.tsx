@@ -93,10 +93,10 @@ export default function RefundPage() {
               <li>
                 Müraciət üçün qeydiyyatdan keçdiyiniz e-poçt ünvanından{" "}
                 <a
-                  href="mailto:salam@sifira.az"
+                  href="mailto:kerimhsvv@gmail.com"
                   className="font-semibold text-[#0f5132] hover:underline"
                 >
-                  salam@sifira.az
+                  kerimhsvv@gmail.com
                 </a>{" "}
                 ünvanına &ldquo;Geri ödəniş&rdquo; mövzusu ilə yazın.
               </li>

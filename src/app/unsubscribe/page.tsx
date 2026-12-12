@@ -80,10 +80,10 @@ export default function UnsubscribePage() {
             Göndərən: <strong>Sifira</strong> · Bakı şəhəri, Azərbaycan
             Respublikası ·{" "}
             <a
-              href="mailto:salam@sifira.az"
+              href="mailto:kerimhsvv@gmail.com"
               className="text-[#0f5132] hover:underline"
             >
-              salam@sifira.az
+              kerimhsvv@gmail.com
             </a>
           </div>
         </div>

@@ -166,10 +166,10 @@ export default function PrivacyPage() {
               <br />
               Müraciət və razılığın geri götürülməsi üçün e-poçt:{" "}
               <a
-                href="mailto:salam@sifira.az"
+                href="mailto:kerimhsvv@gmail.com"
                 className="font-semibold text-[#0f5132] hover:underline"
               >
-                salam@sifira.az
+                kerimhsvv@gmail.com
               </a>
             </p>
           </section>

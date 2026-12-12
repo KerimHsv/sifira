@@ -64,8 +64,8 @@ export default function TermsPage() {
               <li><strong>Ünvan:</strong> Bakı şəhəri, Azərbaycan Respublikası</li>
               <li>
                 <strong>Əlaqə e-poçtu:</strong>{" "}
-                <a href="mailto:salam@sifira.az" className="font-semibold text-[#0f5132] hover:underline">
-                  salam@sifira.az
+                <a href="mailto:kerimhsvv@gmail.com" className="font-semibold text-[#0f5132] hover:underline">
+                  kerimhsvv@gmail.com
                 </a>
               </li>
               <li><strong>Xüsusi lisenziya:</strong> Tələb olunmur (ödəniş/bank fəaliyyəti həyata keçirilmir).</li>
@@ -128,10 +128,10 @@ export default function TermsPage() {
               öz serverimizdən yüklənir. Hər hansı müəllif hüququ şikayəti
               olduqda{" "}
               <a
-                href="mailto:salam@sifira.az"
+                href="mailto:kerimhsvv@gmail.com"
                 className="font-semibold text-[#0f5132] hover:underline"
               >
-                salam@sifira.az
+                kerimhsvv@gmail.com
               </a>{" "}
               ünvanına bildiriş göndərildiyi andan etibarən 24–48 saat ərzində
               araşdırılır və müvafiq məzmun dərhal silinir.

@@ -1,5 +1,5 @@
 /** Sifira əlaqə və alt bölmə mətnləri. E-poçt ünvanı nümunə (placeholder) kimidir — yayımdan əvvəl öz ünvanınızla əvəzləyin. */
-export const EMAIL = "salam@sifira.az";
+export const EMAIL = "kerimhsvv@gmail.com";
 
 export const CONTACT = {
   tag: "Azərbaycan üçün 0 ₼ açıq beta",
