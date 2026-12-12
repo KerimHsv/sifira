@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowRight, BellRing, CheckCircle2 } from "lucide-react";
+import { ArrowRight, BellRing, CheckCircle2, Play } from "lucide-react";
+import ProductTrailerModal from "@/components/ProductTrailerModal";
 
 const BANK_STRIP = [
   "Kapital Bank",
@@ -22,6 +23,7 @@ const HERO_KPI = [
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [trailerOpen, setTrailerOpen] = useState(false);
 
   useEffect(() => {
     if (
@@ -137,13 +139,14 @@ export default function Hero() {
               <ArrowRight className="h-4 w-4" />
             </Link>
 
-            <a
-              href="#how-it-works"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#f2f0ea] px-5 py-3.5 text-sm font-medium text-[#111315] backdrop-blur-md transition hover:bg-white/[0.12]"
+            <button
+              type="button"
+              onClick={() => setTrailerOpen(true)}
+              className="inline-flex items-center gap-2 rounded-full border border-[#dcd9cf] bg-white px-5 py-3.5 text-sm font-semibold text-[#111315] shadow-xs transition hover:border-[#0f5132]/40 hover:bg-[#eef6f1]"
             >
-              Necə işləyir
-              <ArrowDown className="h-4 w-4 text-[#0f5132]" />
-            </a>
+              <Play className="h-4 w-4 fill-[#0f5132] text-[#0f5132]" />
+              Necə işləyir? (Treyler)
+            </button>
           </motion.div>
 
           <motion.p
@@ -319,6 +322,12 @@ export default function Hero() {
           </div>
         </div>
       </div>
+      <ProductTrailerModal
+        open={trailerOpen}
+        onClose={() => setTrailerOpen(false)}
+        ctaHref="/register"
+        ctaLabel="İndi pulsuz başla →"
+      />
     </section>
   );
 }

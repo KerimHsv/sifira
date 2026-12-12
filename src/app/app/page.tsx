@@ -57,6 +57,7 @@ import WhatIfModal from "@/components/WhatIfModal";
 import PwaInstallBanner from "@/components/PwaInstallBanner";
 import QuickExpenseFab from "@/components/QuickExpenseFab";
 import OnboardingWizard from "@/components/OnboardingWizard";
+import ProductTrailerModal from "@/components/ProductTrailerModal";
 import {
   DEFAULT_PLAN_STATE,
   LIFETIME_PRICE_AZN,
@@ -145,6 +146,7 @@ export default function AppDashboardPage() {
   const [extraMonthly, setExtraMonthly] = useState<number>(50);
   const [cashbackMonthly, setCashbackMonthly] = useState<number>(35);
   const [onboardingOpen, setOnboardingOpen] = useState<boolean>(false);
+  const [trailerOpen, setTrailerOpen] = useState<boolean>(false);
   const [isDemoMode, setIsDemoMode] = useState<boolean>(true);
   const [dbConnected, setDbConnected] = useState<boolean>(false);
   const [user, setUser] = useState<SessionUser | null>(null);
@@ -1063,7 +1065,14 @@ export default function AppDashboardPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setTrailerOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#dcd9cf] bg-white px-3.5 py-2 text-xs font-semibold text-[#111315] transition hover:border-[#0f5132]/40 hover:text-[#0f5132]"
+              >
+                ▶ Necə işləyir?
+              </button>
               {isDemoMode ? (
                 <button
                   type="button"
@@ -1343,9 +1352,21 @@ export default function AppDashboardPage() {
         monthsSaved={comparison.monthsSaved}
       />
 
+      {/* 5-Scene Interactive Product Trailer / Guide */}
+      <ProductTrailerModal
+        open={trailerOpen}
+        onClose={() => setTrailerOpen(false)}
+        ctaLabel="Öz məlumatlarımı yazım →"
+        onCtaClick={() => setOnboardingOpen(true)}
+      />
+
       {/* 30-Second Onboarding Wizard */}
       <OnboardingWizard
         open={onboardingOpen}
+        onOpenTrailer={() => {
+          setOnboardingOpen(false);
+          setTrailerOpen(true);
+        }}
         onClose={() => {
           setOnboardingOpen(false);
           try {

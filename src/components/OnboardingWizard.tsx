@@ -8,12 +8,14 @@ import { LOCAL_BANKS, formatAZN } from "@/lib/finance";
 interface OnboardingWizardProps {
   open: boolean;
   onClose: () => void;
+  onOpenTrailer?: () => void;
   onComplete: (income: number, firstDebt: Omit<Debt, "id"> | null) => void;
 }
 
 export default function OnboardingWizard({
   open,
   onClose,
+  onOpenTrailer,
   onComplete,
 }: OnboardingWizardProps) {
   const [step, setStep] = useState<1 | 2>(1);
@@ -113,6 +115,15 @@ export default function OnboardingWizard({
             >
               🎉 Borcum yoxdur — sadəcə büdcə və yığım üçün başla
             </button>
+            {onOpenTrailer && (
+              <button
+                type="button"
+                onClick={onOpenTrailer}
+                className="w-full rounded-xl border border-[#e6e4dd] bg-white px-3.5 py-2 text-xs font-semibold text-[#44403c] transition hover:border-[#0f5132]/35 hover:text-[#0f5132]"
+              >
+                ▶ Əvvəlcə 30 saniyəlik izah treylerinə bax
+              </button>
+            )}
             <div className="flex items-center justify-between pt-1">
               <button
                 type="button"
