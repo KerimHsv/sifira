@@ -1,7 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Crown, KeyRound, Lock, Mail, Sparkles, X } from "lucide-react";
+import {
+  Check,
+  CreditCard,
+  Crown,
+  KeyRound,
+  Lock,
+  Mail,
+  Sparkles,
+  X,
+} from "lucide-react";
 import {
   EffectivePlanInfo,
   LIFETIME_PRICE_AZN,
@@ -30,8 +39,36 @@ export default function PricingModal({
   const [redeemCode, setRedeemCode] = useState("");
   const [redeemLoading, setRedeemLoading] = useState(false);
   const [redeemError, setRedeemError] = useState<string | null>(null);
+  const [checkoutLoading, setCheckoutLoading] = useState<
+    "epoint" | "payriff" | null
+  >(null);
 
   if (!open) return null;
+
+  const handleCardCheckout = async (provider: "epoint" | "payriff") => {
+    if (!checkoutPlan || checkoutLoading) return;
+    setCheckoutLoading(provider);
+    setRedeemError(null);
+    try {
+      const res = await fetch("/api/billing/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ provider, plan: checkoutPlan }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.paymentUrl) {
+        setRedeemError(
+          data.error || "Ödəniş şlüzü hələ aktivləşdirilməyib."
+        );
+      } else {
+        window.location.href = data.paymentUrl;
+      }
+    } catch {
+      setRedeemError("Ödəniş serveri ilə əlaqə xətası.");
+    } finally {
+      setCheckoutLoading(null);
+    }
+  };
 
   const handleChooseFreeOrTrial = (tier: "free" | "trial") => {
     onSelectPlan(tier);
@@ -342,7 +379,32 @@ export default function PricingModal({
               </button>
             </div>
 
-            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <button
+                type="button"
+                disabled={checkoutLoading !== null}
+                onClick={() => handleCardCheckout("epoint")}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f5132] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#0b3d26] disabled:opacity-60"
+              >
+                <CreditCard className="h-3.5 w-3.5" />
+                {checkoutLoading === "epoint"
+                  ? "Epoint açılır..."
+                  : "Kartla ödə (Epoint · Visa/MC)"}
+              </button>
+              <button
+                type="button"
+                disabled={checkoutLoading !== null}
+                onClick={() => handleCardCheckout("payriff")}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#111315] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#27272a] disabled:opacity-60"
+              >
+                <CreditCard className="h-3.5 w-3.5" />
+                {checkoutLoading === "payriff"
+                  ? "Payriff açılır..."
+                  : "Kartla ödə (Payriff · Visa/MC)"}
+              </button>
+            </div>
+
+            <div className="mt-3 grid grid-cols-1 gap-3 border-t border-[#0f5132]/15 pt-3 sm:grid-cols-2">
               <a
                 href={`mailto:kerimhsvv@gmail.com?subject=${encodeURIComponent(
                   checkoutPlan === "monthly"
