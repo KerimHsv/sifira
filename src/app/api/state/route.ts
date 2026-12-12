@@ -184,6 +184,29 @@ export async function POST(req: Request) {
       }
 
       if (settings) {
+        // SECURITY: Never trust client-supplied "monthly" or "lifetime" plan upgrades!
+        // Paid tiers can ONLY be granted by verified server payment / redeem endpoints.
+        const existingSettings = await tx.userSettings.findUnique({
+          where: { userId },
+        });
+        const currentTier = existingSettings?.planTier || "free";
+        const currentTrialStart = existingSettings?.trialStartedAt || null;
+        const currentActivatedAt = existingSettings?.planActivatedAt || null;
+
+        let safePlanTier = currentTier;
+        let safeTrialStart = currentTrialStart;
+
+        const requestedTier = String(settings.planTier || "free");
+        if (currentTier !== "monthly" && currentTier !== "lifetime") {
+          if (requestedTier === "trial" && !currentTrialStart) {
+            // Allow one-time 3-day free trial, timestamped strictly by the server
+            safePlanTier = "trial";
+            safeTrialStart = new Date().toISOString();
+          } else if (requestedTier === "free") {
+            safePlanTier = "free";
+          }
+        }
+
         await tx.userSettings.upsert({
           where: { userId },
           create: {
@@ -194,13 +217,9 @@ export async function POST(req: Request) {
             extraMonthly: Number(settings.extraMonthly) || 0,
             monthlyIncome: Number(settings.monthlyIncome) || 1850,
             cashAssets: Number(settings.cashAssets) || 2400,
-            planTier: String(settings.planTier || "free"),
-            trialStartedAt: settings.trialStartedAt
-              ? String(settings.trialStartedAt)
-              : null,
-            planActivatedAt: settings.planActivatedAt
-              ? String(settings.planActivatedAt)
-              : null,
+            planTier: safePlanTier,
+            trialStartedAt: safeTrialStart,
+            planActivatedAt: currentActivatedAt,
           },
           update: {
             roundUpStep: Number(settings.roundUpStep) || 5,
@@ -209,13 +228,9 @@ export async function POST(req: Request) {
             extraMonthly: Number(settings.extraMonthly) || 0,
             monthlyIncome: Number(settings.monthlyIncome) || 1850,
             cashAssets: Number(settings.cashAssets) || 2400,
-            planTier: String(settings.planTier || "free"),
-            trialStartedAt: settings.trialStartedAt
-              ? String(settings.trialStartedAt)
-              : null,
-            planActivatedAt: settings.planActivatedAt
-              ? String(settings.planActivatedAt)
-              : null,
+            planTier: safePlanTier,
+            trialStartedAt: safeTrialStart,
+            planActivatedAt: currentActivatedAt,
           },
         });
       }

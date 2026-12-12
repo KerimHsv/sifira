@@ -1,12 +1,11 @@
 "use client";
 
-import React from "react";
-import { Check, Crown, Lock, Sparkles, X } from "lucide-react";
+import React, { useState } from "react";
+import { Check, Crown, KeyRound, Lock, Mail, Sparkles, X } from "lucide-react";
 import {
   EffectivePlanInfo,
   LIFETIME_PRICE_AZN,
   MONTHLY_PRICE_AZN,
-  PlanTier,
   TRIAL_DAYS,
 } from "@/lib/subscriptionPlan";
 
@@ -14,7 +13,8 @@ interface PricingModalProps {
   open: boolean;
   onClose: () => void;
   effectivePlan: EffectivePlanInfo;
-  onSelectPlan: (tier: PlanTier) => void;
+  onSelectPlan: (tier: "free" | "trial") => void;
+  onPaidActivated: (tier: "monthly" | "lifetime", activatedAt: string) => void;
 }
 
 export default function PricingModal({
@@ -22,12 +22,48 @@ export default function PricingModal({
   onClose,
   effectivePlan,
   onSelectPlan,
+  onPaidActivated,
 }: PricingModalProps) {
+  const [checkoutPlan, setCheckoutPlan] = useState<"monthly" | "lifetime" | null>(
+    null
+  );
+  const [redeemCode, setRedeemCode] = useState("");
+  const [redeemLoading, setRedeemLoading] = useState(false);
+  const [redeemError, setRedeemError] = useState<string | null>(null);
+
   if (!open) return null;
 
-  const handleChoose = (tier: PlanTier) => {
+  const handleChooseFreeOrTrial = (tier: "free" | "trial") => {
     onSelectPlan(tier);
+    setCheckoutPlan(null);
     onClose();
+  };
+
+  const handleRedeem = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!redeemCode.trim() || redeemLoading) return;
+    setRedeemLoading(true);
+    setRedeemError(null);
+    try {
+      const res = await fetch("/api/billing/redeem", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: redeemCode.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setRedeemError(data.error || "Kod təsdiqlənmədi.");
+      } else {
+        onPaidActivated(data.tier, data.activatedAt);
+        setRedeemCode("");
+        setCheckoutPlan(null);
+        onClose();
+      }
+    } catch {
+      setRedeemError("Serverlə əlaqə xətası.");
+    } finally {
+      setRedeemLoading(false);
+    }
   };
 
   return (
@@ -83,7 +119,7 @@ export default function PricingModal({
             {!effectivePlan.trialUsed && (
               <button
                 type="button"
-                onClick={() => handleChoose("trial")}
+                onClick={() => handleChooseFreeOrTrial("trial")}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f5132] px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#0f5132]/15 transition hover:bg-[#0b3d26]"
               >
                 <Sparkles className="h-3.5 w-3.5" />
@@ -144,7 +180,7 @@ export default function PricingModal({
 
             <button
               type="button"
-              onClick={() => handleChoose("free")}
+              onClick={() => handleChooseFreeOrTrial("free")}
               disabled={effectivePlan.tier === "free"}
               className="mt-5 w-full rounded-xl border border-[#e6e4dd] bg-[#f2f0ea] py-2.5 text-xs font-semibold text-[#44403c] transition hover:bg-[#eceae3] disabled:cursor-default disabled:opacity-50"
             >
@@ -209,7 +245,7 @@ export default function PricingModal({
 
             <button
               type="button"
-              onClick={() => handleChoose("monthly")}
+              onClick={() => setCheckoutPlan("monthly")}
               disabled={effectivePlan.tier === "monthly"}
               className="mt-5 w-full rounded-xl bg-[#0f5132] py-2.5 text-xs font-bold text-white transition hover:bg-[#0b3d26] disabled:cursor-default disabled:opacity-60"
             >
@@ -269,7 +305,7 @@ export default function PricingModal({
 
             <button
               type="button"
-              onClick={() => handleChoose("lifetime")}
+              onClick={() => setCheckoutPlan("lifetime")}
               disabled={effectivePlan.tier === "lifetime"}
               className="mt-5 w-full rounded-xl bg-[#111315] py-2.5 text-xs font-bold text-white transition hover:bg-[#27272a] disabled:cursor-default disabled:opacity-60"
             >
@@ -279,6 +315,73 @@ export default function PricingModal({
             </button>
           </div>
         </div>
+
+        {/* Paid Checkout / Activation Gate (Prevents free self-upgrade!) */}
+        {checkoutPlan && (
+          <div className="mt-5 rounded-2xl border border-[#0f5132]/30 bg-[#eef6f1] p-4">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-bold text-[#111315]">
+                  {checkoutPlan === "monthly"
+                    ? `Aylıq Premium (${MONTHLY_PRICE_AZN.toFixed(2)} ₼/ay) — Ödəniş & Aktivasiya`
+                    : `Ömürlük Pro (${LIFETIME_PRICE_AZN.toFixed(2)} ₼) — Ödəniş & Aktivasiya`}
+                </h3>
+                <p className="mt-1 text-xs text-[#44403c]">
+                  Onlayn kart ödənişi (<strong>Epoint / Payriff</strong>) tezliklə
+                  aktivləşəcək. Hazırda ödənişsiz özünü aktiv etmək bağlıdır —
+                  aktivasiya yalnız ödəniş təsdiqi və ya rəsmi aktivasiya kodu ilə
+                  açılır.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCheckoutPlan(null)}
+                className="text-xs font-semibold text-[#57534e] hover:text-[#111315]"
+              >
+                Bağla
+              </button>
+            </div>
+
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <a
+                href={`mailto:kerimhsvv@gmail.com?subject=${encodeURIComponent(
+                  checkoutPlan === "monthly"
+                    ? "Sifira Aylıq Premium (4.99 AZN) sorğusu"
+                    : "Sifira Ömürlük Pro (49.99 AZN) sorğusu"
+                )}`}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#dcd9cf] bg-white px-4 py-2.5 text-xs font-semibold text-[#111315] transition hover:bg-[#f7f6f2]"
+              >
+                <Mail className="h-3.5 w-3.5 text-[#0f5132]" />
+                Ödəniş / Erkən Giriş üçün yaz
+              </a>
+
+              <form onSubmit={handleRedeem} className="flex gap-2">
+                <div className="relative flex-1">
+                  <KeyRound className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#78716c]" />
+                  <input
+                    value={redeemCode}
+                    onChange={(e) => setRedeemCode(e.target.value)}
+                    placeholder="Aktivasiya kodu"
+                    className="w-full rounded-xl border border-[#dcd9cf] bg-white py-2.5 pr-3 pl-8 text-xs text-[#111315] outline-none focus:border-[#0f5132]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={redeemLoading || !redeemCode.trim()}
+                  className="rounded-xl bg-[#0f5132] px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-[#0b3d26] disabled:opacity-50"
+                >
+                  {redeemLoading ? "..." : "Təsdiqlə"}
+                </button>
+              </form>
+            </div>
+
+            {redeemError && (
+              <p className="mt-2 text-xs font-medium text-[#be123c]">
+                {redeemError}
+              </p>
+            )}
+          </div>
+        )}
 
         <div className="mt-4 rounded-xl border border-[#e6e4dd] bg-[#f7f6f2] px-4 py-3 text-[11px] leading-relaxed text-[#57534e]">
           <strong className="text-[#111315]">Yenilənmə və ləğv şərtləri:</strong>{" "}

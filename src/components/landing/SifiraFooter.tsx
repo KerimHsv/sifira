@@ -61,12 +61,14 @@ const FOOTER_COLUMNS = [
 ];
 
 function useBakuTime() {
-  const [now, setNow] = useState(() => new Date());
+  const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
+    setNow(new Date());
     const id = window.setInterval(() => setNow(new Date()), 10_000);
     return () => window.clearInterval(id);
   }, []);
   return useMemo(() => {
+    if (!now) return "--:-- AZT";
     const parts = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Baku",
       hour: "2-digit",

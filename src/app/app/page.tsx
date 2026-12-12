@@ -462,34 +462,23 @@ export default function AppDashboardPage() {
 
   const effectivePlan = useMemo(() => getEffectivePlan(planState), [planState]);
 
-  const handleSelectPlan = (tier: PlanTier) => {
+  const handleSelectPlan = (tier: "free" | "trial") => {
     const now = new Date().toISOString();
     if (tier === "trial") {
+      if (planState.trialStartedAt) {
+        setLastPayoffNotice(
+          "3 günlük pulsuz sınaq müddətini artıq istifadə etmisən."
+        );
+        setTimeout(() => setLastPayoffNotice(null), 5000);
+        return;
+      }
       setPlanState({
         tier: "trial",
-        trialStartedAt: planState.trialStartedAt || now,
+        trialStartedAt: now,
         activatedAt: now,
       });
       setLastPayoffNotice(
         `${TRIAL_DAYS} günlük pulsuz sınaq aktiv oldu! Bütün statistikalar açıldı və reklamlar yığışdırıldı.`
-      );
-    } else if (tier === "monthly") {
-      setPlanState((prev) => ({
-        tier: "monthly",
-        trialStartedAt: prev.trialStartedAt,
-        activatedAt: now,
-      }));
-      setLastPayoffNotice(
-        `Aylıq Premium (${MONTHLY_PRICE_AZN.toFixed(2)} ₼/ay) aktiv oldu! Artıq 0 reklam və bütün statistikalar açıqdır.`
-      );
-    } else if (tier === "lifetime") {
-      setPlanState((prev) => ({
-        tier: "lifetime",
-        trialStartedAt: prev.trialStartedAt,
-        activatedAt: now,
-      }));
-      setLastPayoffNotice(
-        `Ömürlük Pro (${LIFETIME_PRICE_AZN.toFixed(2)} ₼) aktiv oldu! Ömür boyu 0 reklam və bütün yeniliklər sənindir.`
       );
     } else {
       setPlanState((prev) => ({
@@ -501,6 +490,23 @@ export default function AppDashboardPage() {
         "Pulsuz plana qayıtdın. Statistikalar yenidən kilidləndi."
       );
     }
+    setTimeout(() => setLastPayoffNotice(null), 6000);
+  };
+
+  const handlePaidActivated = (
+    tier: "monthly" | "lifetime",
+    activatedAt: string
+  ) => {
+    setPlanState((prev) => ({
+      tier,
+      trialStartedAt: prev.trialStartedAt,
+      activatedAt,
+    }));
+    setLastPayoffNotice(
+      tier === "lifetime"
+        ? `Ömürlük Pro (${LIFETIME_PRICE_AZN.toFixed(2)} ₼) təsdiqləndi! Ömür boyu 0 reklam və bütün yeniliklər sənindir.`
+        : `Aylıq Premium (${MONTHLY_PRICE_AZN.toFixed(2)} ₼/ay) təsdiqləndi! Artıq 0 reklam və bütün statistikalar açıqdır.`
+    );
     setTimeout(() => setLastPayoffNotice(null), 6000);
   };
 
@@ -1231,6 +1237,7 @@ export default function AppDashboardPage() {
         onClose={() => setPricingOpen(false)}
         effectivePlan={effectivePlan}
         onSelectPlan={handleSelectPlan}
+        onPaidActivated={handlePaidActivated}
       />
       <WhatIfModal
         open={whatIfOpen}
