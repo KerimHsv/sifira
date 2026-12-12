@@ -195,12 +195,12 @@ export default function Hero() {
             }}
           />
 
-          <div className="relative overflow-hidden rounded-[26px] border border-[#dcd9cf] bg-[#080d14]/88 p-5 shadow-2xl backdrop-blur-xl">
+          <div className="relative overflow-hidden rounded-[26px] border border-[#dcd9cf] bg-white p-5 shadow-[0_24px_60px_-15px_rgba(17,19,21,0.12)]">
             {/* Window Top Bar */}
             <div className="flex items-center justify-between border-b border-[#e6e4dd] pb-3.5">
               <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#dcd9cf]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#dcd9cf]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#0f5132]/70" />
               </div>
               <span

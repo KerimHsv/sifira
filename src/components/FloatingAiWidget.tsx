@@ -86,7 +86,7 @@ export default function FloatingAiWidget({
         {
           id: `limit-${Date.now()}`,
           role: "assistant",
-          content: `Pulsuz planda gündəlik **${FREE_MAX_AI_PER_DAY} sual** limitin dolub. Limitsiz AI Köməkçi və **🔥 Danla Məni (Roast)** rejimi üçün **3 gün pulsuz sınağa** keçə bilərsən!`,
+          content: `Pulsuz planda gündəlik **${FREE_MAX_AI_PER_DAY} sual** limitin dolub. Limitsiz AI Köməkçi və **🔥 Danla Məni (Roast)** rejimi üçün **14 gün pulsuz sınağa** keçə bilərsən!`,
           timestamp: "İndi",
         },
       ]);
@@ -173,7 +173,7 @@ export default function FloatingAiWidget({
         <div
           role="dialog"
           aria-label="Sifira AI Köməkçi"
-          className="flex h-[500px] max-h-[72vh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[26px] border border-[#dcd9cf] bg-[#080c14]/95 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:w-[390px]"
+          className="flex h-[500px] max-h-[72vh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[26px] border border-[#dcd9cf] bg-white shadow-[0_24px_60px_-15px_rgba(17,19,21,0.22)] sm:w-[390px]"
         >
           {/* Header + Serious/Roast Mode Switcher */}
           <div className="border-b border-[#e6e4dd] px-4 py-3">
@@ -240,7 +240,7 @@ export default function FloatingAiWidget({
           {/* Messages */}
           <div
             ref={scrollRef}
-            className="flex-1 space-y-3 overflow-y-auto p-4"
+            className="flex-1 space-y-3 overflow-y-auto bg-[#f7f6f2]/50 p-4"
           >
             {messages.map((m) => (
               <div
@@ -266,8 +266,8 @@ export default function FloatingAiWidget({
                 <div
                   className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-[13px] ${
                     m.role === "user"
-                      ? "bg-[#0f5132] font-medium text-white"
-                      : "border border-[#e6e4dd] bg-[#0d131f] text-[#1c1917]"
+                      ? "bg-[#0f5132] font-medium text-white shadow-xs"
+                      : "border border-[#e6e4dd] bg-white text-[#1c1917] shadow-xs"
                   }`}
                 >
                   {m.role === "user" ? (
@@ -325,7 +325,7 @@ export default function FloatingAiWidget({
 
       {/* Speech Bubble Above Icon ("Salam, sualın var?") */}
       {!open && showBubble && (
-        <div className="relative flex items-center gap-2 rounded-2xl border border-[#0f5132]/30 bg-white/95 py-2 pr-2.5 pl-3.5 text-xs font-medium text-[#111315] shadow-[0_12px_28px_-8px_rgba(0,0,0,0.75)] backdrop-blur-xl">
+        <div className="relative flex items-center gap-2 rounded-2xl border border-[#0f5132]/30 bg-white/95 py-2 pr-2.5 pl-3.5 text-xs font-medium text-[#111315] shadow-[0_12px_28px_-8px_rgba(17,19,21,0.18)] backdrop-blur-xl">
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -371,7 +371,7 @@ export default function FloatingAiWidget({
         )}
         <span
           aria-hidden="true"
-          className="absolute top-0.5 right-0.5 h-3 w-3 rounded-full border-2 border-[#0a0f18] bg-[#0f5132]"
+          className="absolute top-0.5 right-0.5 h-3 w-3 rounded-full border-2 border-white bg-[#0f5132]"
         />
       </button>
     </div>

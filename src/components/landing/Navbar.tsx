@@ -184,7 +184,7 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 6, scale: 0.98 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute top-[calc(100%+10px)] left-0 w-80 rounded-2xl border border-[#e6e4dd] bg-[#080c14]/95 p-2 shadow-2xl backdrop-blur-xl"
+                className="absolute top-[calc(100%+10px)] left-0 w-80 rounded-2xl border border-[#e6e4dd] bg-white p-2 shadow-[0_20px_50px_-12px_rgba(17,19,21,0.16)]"
               >
                 <div className="border-b border-[#e6e4dd] px-3 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#57534e]">
                   Sifira Alətləri
