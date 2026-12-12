@@ -7,6 +7,7 @@ import { calculateRoundUp, formatAZN } from "@/lib/finance";
 
 interface QuickExpenseFabProps {
   roundUpStep: number;
+  hasDebts?: boolean;
   onAddTransaction: (tx: Omit<Transaction, "id">) => void;
 }
 
@@ -23,6 +24,7 @@ const CATEGORIES = ["Market", "Kafe", "Yemək", "Nəqliyyat", "Yanacaq", "Alış
 
 export default function QuickExpenseFab({
   roundUpStep,
+  hasDebts = true,
   onAddTransaction,
 }: QuickExpenseFabProps) {
   const [open, setOpen] = useState(false);
@@ -41,7 +43,9 @@ export default function QuickExpenseFab({
     });
     setToast(
       ru > 0
-        ? `"${m}" (${formatAZN(a)}) yazıldı · +${formatAZN(ru)} borc fonduna!`
+        ? `"${m}" (${formatAZN(a)}) yazıldı · +${formatAZN(ru)} ${
+            hasDebts ? "borc fonduna!" : "yığım fonduna!"
+          }`
         : `"${m}" (${formatAZN(a)}) yazıldı!`
     );
     setTimeout(() => setToast(null), 3200);
@@ -75,7 +79,7 @@ export default function QuickExpenseFab({
         type="button"
         onClick={() => setOpen(true)}
         title="4 saniyəyə xərc yaz"
-        className="fixed bottom-20 left-4 z-40 inline-flex items-center gap-1.5 rounded-full bg-[#111315] px-4 py-2.5 text-xs font-bold text-white shadow-[0_10px_28px_rgba(17,19,21,0.22)] transition hover:bg-[#0f5132] md:bottom-6 md:left-6"
+        className="fixed bottom-20 left-3 z-40 inline-flex items-center gap-1.5 rounded-full bg-[#111315] px-3.5 py-2.5 text-xs font-bold text-white shadow-[0_10px_28px_rgba(17,19,21,0.22)] transition hover:bg-[#0f5132] md:bottom-6 md:left-6"
       >
         <Plus className="h-4 w-4" />
         Xərc yaz

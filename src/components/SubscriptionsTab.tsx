@@ -217,22 +217,27 @@ export default function SubscriptionsTab({
     );
   };
 
+  const nonUtilityCount = useMemo(
+    () => subscriptions.filter((s) => s.category !== "Kommunal & Ev").length,
+    [subscriptions]
+  );
+
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-bold text-[#111315]">
-            Hansı Proqramlara Abunəyəm?
+            Kommunal və Abunəliklərim
           </h2>
           <p className="text-xs text-[#57534e]">
-            Netflix, Spotify, ChatGPT, mobil tarif və s. — aylıq nə qədər pul
-            çıxdığını gör, işlətmədiklərini dayandır.
+            Azərişıq, Azəriqaz, MTK, kirayə, Netflix, Spotify və mobil tariflər —
+            hamısı bir yerdə. Kommunallar limitdən kənardır (pulsuz).
           </p>
         </div>
         <button
           onClick={() => {
-            if (!isPro && subscriptions.length >= FREE_MAX_SUBS && !editingId) {
+            if (!isPro && nonUtilityCount >= FREE_MAX_SUBS && !editingId) {
               onOpenPricing();
               return;
             }
@@ -245,14 +250,14 @@ export default function SubscriptionsTab({
           }}
           className="inline-flex items-center gap-2 rounded-xl bg-[#0f5132] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0b3d26]"
         >
-          {!isPro && subscriptions.length >= FREE_MAX_SUBS ? (
+          {!isPro && nonUtilityCount >= FREE_MAX_SUBS ? (
             <Lock className="h-4 w-4" />
           ) : (
             <Plus className="h-4 w-4" />
           )}
-          {!isPro && subscriptions.length >= FREE_MAX_SUBS
-            ? `Limit doldu (${FREE_MAX_SUBS}/${FREE_MAX_SUBS}) · Pro aç`
-            : "Yeni abunəlik əlavə et"}
+          {!isPro && nonUtilityCount >= FREE_MAX_SUBS
+            ? `Proqram limiti doldu (${FREE_MAX_SUBS}/${FREE_MAX_SUBS}) · Pro aç`
+            : "Yeni kommunal / abunəlik"}
         </button>
       </div>
 
@@ -545,7 +550,9 @@ export default function SubscriptionsTab({
                     {isRedirected ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#dff0e7] px-2.5 py-1 text-[11px] font-semibold text-[#0f5132]">
                         <CheckCircle2 className="h-3 w-3" />
-                        Dayandırılıb
+                        {sub.category === "Kommunal & Ev"
+                          ? "Bu ay ödənilib"
+                          : "Dayandırılıb"}
                       </span>
                     ) : (
                       renderCountdownBadge(sub.nextBillingDate)
@@ -593,7 +600,17 @@ export default function SubscriptionsTab({
                       className="inline-flex items-center gap-1.5 rounded-lg border border-[#d6d3c9] bg-white px-3 py-1.5 text-xs font-medium text-[#44403c] transition hover:bg-[#eceae3]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
-                      Yenidən aktiv et
+                      {sub.category === "Kommunal & Ev"
+                        ? "Geri qaytar"
+                        : "Yenidən aktiv et"}
+                    </button>
+                  ) : sub.category === "Kommunal & Ev" ? (
+                    <button
+                      onClick={() => onToggleRedirect(sub.id)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#0f5132]/30 bg-[#eef6f1] px-3.5 py-1.5 text-xs font-semibold text-[#0f5132] transition hover:bg-[#dff0e7]"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      Bu ay ödənildi
                     </button>
                   ) : (
                     <button

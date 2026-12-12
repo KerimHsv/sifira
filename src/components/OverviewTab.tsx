@@ -175,18 +175,9 @@ export default function OverviewTab({
           </div>
         </div>
 
-        {/* 3. Financial Health Score (0-100) + Share Card */}
+        {/* 3. Financial Health Score (0-100) + Share Card (Free Aha-Moment!) */}
         <div className="relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-[#e6e4dd] bg-white p-5">
-          {!canViewStats && (
-            <StatsLockOverlay
-              compact
-              title="Maliyyə Balı Statistikası"
-              trialUsed={trialUsed}
-              onStartTrial={onStartTrial}
-              onOpenPricing={onOpenPricing}
-            />
-          )}
-          <div className={`flex items-center justify-between gap-3 ${!canViewStats ? "select-none blur-sm" : ""}`}>
+          <div className="flex items-center justify-between gap-3">
             <div>
               <span className="text-xs font-semibold text-[#44403c]">
                 Maliyyə Sağlamlıq Balın
@@ -300,9 +291,7 @@ export default function OverviewTab({
           </p>
           <p className="mt-1 text-xs text-[#57534e]">
             Üstəlik hər ay əlavə: +
-            {formatAZN(
-              extraMonthly + cashbackMonthly + roundUpTotal + redirectedSubsMonthly
-            )}
+            {formatAZN(extraMonthly + cashbackMonthly + redirectedSubsMonthly)}
             {cashbackMonthly > 0 && (
               <span className="ml-1 text-[#0f5132]">
                 (ƏDV/keşbek +{formatAZN(cashbackMonthly)})
@@ -378,6 +367,29 @@ export default function OverviewTab({
           </p>
         </div>
       </div>
+
+      {/* Zero-Debt Celebration Banner */}
+      {totalDebt === 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-[#0f5132]/25 bg-[#eef6f1] px-5 py-4">
+          <div>
+            <p className="text-sm font-bold text-[#0f5132]">
+              🎉 Borcsuz Həyat Rejimi aktivdir!
+            </p>
+            <p className="mt-0.5 text-xs text-[#44403c]">
+              Aktiv bank borcun yoxdur. Sol aşağıdakı <strong>+ Xərc yaz</strong>{" "}
+              düyməsi ilə gündəlik xərclərini yaz, xırda pulların avtomatik
+              yığım hədəflərinə toplansın.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenShareCard}
+            className="rounded-full bg-[#0f5132] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0b3d26]"
+          >
+            Günah Çekini paylaş 🔥
+          </button>
+        </div>
+      )}
 
       {/* Main Chart + Strategy Controls */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

@@ -60,12 +60,13 @@ export default function DebtsTab({
   onOpenWhatIf,
 }: DebtsTabProps) {
   const [showForm, setShowForm] = useState(false);
+  const [showAdvancedFields, setShowAdvancedFields] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [bank, setBank] = useState(LOCAL_BANKS[0]);
   const [type, setType] = useState<DebtType>("taksit");
   const [balance, setBalance] = useState("");
-  const [apr, setApr] = useState("18");
+  const [apr, setApr] = useState("0");
   const [minPayment, setMinPayment] = useState("");
   const [dueDay, setDueDay] = useState("15");
   const [creditLimit, setCreditLimit] = useState("");
@@ -122,13 +123,14 @@ export default function DebtsTab({
     setBank(LOCAL_BANKS[0]);
     setType("taksit");
     setBalance("");
-    setApr("18");
+    setApr("0");
     setMinPayment("");
     setDueDay("15");
     setCreditLimit("");
     setPromoEndDate("");
     setPaidMonths("");
     setTotalMonths("");
+    setShowAdvancedFields(false);
     setShowForm(false);
   };
 
@@ -210,6 +212,12 @@ export default function DebtsTab({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <a
+            href="#dost-borclari"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#dcd9cf] bg-white px-3.5 py-2 text-xs font-semibold text-[#44403c] transition hover:border-[#0f5132]/35 hover:text-[#111315]"
+          >
+            🤝 Dost / Qohum borcları
+          </a>
           <button
             type="button"
             onClick={isPro ? onOpenWhatIf : onOpenPricing}
@@ -311,7 +319,11 @@ export default function DebtsTab({
               <label className="mb-1 block text-xs text-[#57534e]">Növü</label>
               <select
                 value={type}
-                onChange={(e) => setType(e.target.value as DebtType)}
+                onChange={(e) => {
+                  const nextType = e.target.value as DebtType;
+                  setType(nextType);
+                  if (nextType === "taksit" && apr === "18") setApr("0");
+                }}
                 className="w-full rounded-xl border border-[#e6e4dd] bg-[#f7f6f2] px-3 py-2 text-sm text-[#111315] outline-none focus:border-[#0f5132]"
               >
                 {Object.entries(DEBT_TYPE_LABELS).map(([k, label]) => (
@@ -383,64 +395,80 @@ export default function DebtsTab({
                 className="w-full rounded-xl border border-[#e6e4dd] bg-[#f7f6f2] px-3 py-2 text-sm text-[#111315] outline-none focus:border-[#0f5132]"
               />
             </div>
-
-            <div>
-              <label className="mb-1 block text-xs text-[#57534e]">
-                Kart limiti (istəyə bağlı, AZN)
-              </label>
-              <input
-                type="number"
-                step="50"
-                min="0"
-                value={creditLimit}
-                onChange={(e) => setCreditLimit(e.target.value)}
-                placeholder="Məs: 2000"
-                className="w-full rounded-xl border border-[#e6e4dd] bg-[#f7f6f2] px-3 py-2 text-sm text-[#111315] outline-none focus:border-[#0f5132]"
-              />
-            </div>
-
-            <div>
-              <label className="mb-1 block text-xs text-[#57534e]">
-                0% Güzəşt bitmə tarixi (istəyə bağlı)
-              </label>
-              <input
-                type="date"
-                value={promoEndDate}
-                onChange={(e) => setPromoEndDate(e.target.value)}
-                className="w-full rounded-xl border border-[#e6e4dd] bg-[#f7f6f2] px-3 py-2 text-sm text-[#111315] outline-none focus:border-[#0f5132]"
-              />
-            </div>
-
-            <div>
-              <label className="mb-1 block text-xs text-[#57534e]">
-                Taksit: Ödənilib (ay)
-              </label>
-              <input
-                type="number"
-                min="0"
-                max="120"
-                value={paidMonths}
-                onChange={(e) => setPaidMonths(e.target.value)}
-                placeholder="Məs: 4"
-                className="w-full rounded-xl border border-[#e6e4dd] bg-[#f7f6f2] px-3 py-2 text-sm text-[#111315] outline-none focus:border-[#0f5132]"
-              />
-            </div>
-
-            <div>
-              <label className="mb-1 block text-xs text-[#57534e]">
-                Taksit: Cəmi müddət (ay)
-              </label>
-              <input
-                type="number"
-                min="1"
-                max="120"
-                value={totalMonths}
-                onChange={(e) => setTotalMonths(e.target.value)}
-                placeholder="Məs: 12"
-                className="w-full rounded-xl border border-[#e6e4dd] bg-[#f7f6f2] px-3 py-2 text-sm text-[#111315] outline-none focus:border-[#0f5132]"
-              />
-            </div>
           </div>
+
+          <div className="mt-3">
+            <button
+              type="button"
+              onClick={() => setShowAdvancedFields((v) => !v)}
+              className="text-xs font-semibold text-[#0f5132] hover:underline"
+            >
+              {showAdvancedFields
+                ? "− Ətraflı seçimləri gizlət"
+                : "+ Ətraflı seçimlər (Kart limiti, 0% güzəşt tarixi, Taksit ayları)"}
+            </button>
+          </div>
+
+          {showAdvancedFields && (
+            <div className="mt-3 grid grid-cols-1 gap-4 rounded-2xl border border-[#e6e4dd] bg-[#f7f6f2]/60 p-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <label className="mb-1 block text-xs text-[#57534e]">
+                  Kart limiti (AZN)
+                </label>
+                <input
+                  type="number"
+                  step="50"
+                  min="0"
+                  value={creditLimit}
+                  onChange={(e) => setCreditLimit(e.target.value)}
+                  placeholder="Məs: 2000"
+                  className="w-full rounded-xl border border-[#e6e4dd] bg-white px-3 py-2 text-sm text-[#111315] outline-none focus:border-[#0f5132]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs text-[#57534e]">
+                  0% Güzəşt bitmə tarixi
+                </label>
+                <input
+                  type="date"
+                  value={promoEndDate}
+                  onChange={(e) => setPromoEndDate(e.target.value)}
+                  className="w-full rounded-xl border border-[#e6e4dd] bg-white px-3 py-2 text-sm text-[#111315] outline-none focus:border-[#0f5132]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs text-[#57534e]">
+                  Taksit: Ödənilib (ay)
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  max="120"
+                  value={paidMonths}
+                  onChange={(e) => setPaidMonths(e.target.value)}
+                  placeholder="Məs: 4"
+                  className="w-full rounded-xl border border-[#e6e4dd] bg-white px-3 py-2 text-sm text-[#111315] outline-none focus:border-[#0f5132]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs text-[#57534e]">
+                  Taksit: Cəmi müddət (ay)
+                </label>
+                <input
+                  type="number"
+                  min="1"
+                  max="120"
+                  value={totalMonths}
+                  onChange={(e) => setTotalMonths(e.target.value)}
+                  placeholder="Məs: 12"
+                  className="w-full rounded-xl border border-[#e6e4dd] bg-white px-3 py-2 text-sm text-[#111315] outline-none focus:border-[#0f5132]"
+                />
+              </div>
+            </div>
+          )}
 
           <div className="mt-4 flex items-center justify-end gap-3">
             <button
@@ -666,14 +694,28 @@ export default function DebtsTab({
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-                  <button
-                    onClick={() =>
-                      onQuickPay(d.id, Math.min(d.balance, 50), "manual")
-                    }
-                    className="rounded-full border border-[#0f5132]/35 bg-[#eef6f1] px-3.5 py-1.5 text-xs font-medium text-[#0f5132] transition hover:bg-[#dff0e7]"
-                  >
-                    +50 ₼ sürətli ödəniş
-                  </button>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      onClick={() =>
+                        onQuickPay(
+                          d.id,
+                          Math.min(d.balance, d.minPayment),
+                          "manual"
+                        )
+                      }
+                      className="rounded-full bg-[#0f5132] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0b3d26]"
+                    >
+                      Bu ayı ödə ({formatAZN(Math.min(d.balance, d.minPayment))})
+                    </button>
+                    <button
+                      onClick={() =>
+                        onQuickPay(d.id, Math.min(d.balance, 50), "manual")
+                      }
+                      className="rounded-full border border-[#0f5132]/35 bg-[#eef6f1] px-3 py-1.5 text-xs font-medium text-[#0f5132] transition hover:bg-[#dff0e7]"
+                    >
+                      +50 ₼
+                    </button>
+                  </div>
 
                   <div className="flex items-center gap-1">
                     <button

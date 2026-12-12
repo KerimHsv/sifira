@@ -156,6 +156,22 @@ export const POPULAR_SUBSCRIPTION_PRESETS: SubscriptionPreset[] = [
     currency: "AZN",
     billingCycle: "monthly",
   },
+  {
+    name: "Adobe Creative Cloud",
+    planName: "All Apps",
+    category: "Proqram & İş",
+    price: 19.99,
+    currency: "USD",
+    billingCycle: "monthly",
+  },
+  {
+    name: "Figma",
+    planName: "Professional",
+    category: "Proqram & İş",
+    price: 15,
+    currency: "USD",
+    billingCycle: "monthly",
+  },
 ];
 
 export function convertToAZN(amount: number, currency: CurrencyCode): number {

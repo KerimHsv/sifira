@@ -242,7 +242,7 @@ export default function CalendarTab({
                     isSelected
                       ? "border-[#0f5132] bg-[#e8f4ee] text-[#111315]"
                       : isToday
-                      ? "border-[#0f5132]/50 bg-[#0d1622] text-[#0f5132]"
+                      ? "border-[#0f5132] bg-[#eef6f1] text-[#0f5132] font-bold"
                       : dayItems.length > 0
                       ? "border-[#e6e4dd] bg-[#f7f6f2] text-[#1c1917] hover:border-[#c7c3b8]"
                       : "border-white/[0.04] bg-[#f7f6f2]/50 text-[#78716c] hover:border-[#e6e4dd]"

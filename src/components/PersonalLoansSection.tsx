@@ -11,20 +11,12 @@ interface PersonalLoan {
   amount: number;
   note: string;
   dueLabel: string;
+  settled?: boolean;
 }
 
 const STORAGE_KEY = "sifira_personal_loans_v1";
 
-const INITIAL_LOANS: PersonalLoan[] = [
-  {
-    id: "pl-1",
-    direction: "lent",
-    personName: "Rəşad (iş yoldaşı)",
-    amount: 80,
-    note: "Maaşa qədər",
-    dueLabel: "Növbəti maaşda",
-  },
-];
+const INITIAL_LOANS: PersonalLoan[] = [];
 
 export default function PersonalLoansSection() {
   const [loans, setLoans] = useState<PersonalLoan[]>(INITIAL_LOANS);
@@ -86,14 +78,17 @@ export default function PersonalLoansSection() {
   };
 
   const totalBorrowed = loans
-    .filter((l) => l.direction === "borrowed")
+    .filter((l) => l.direction === "borrowed" && !l.settled)
     .reduce((s, l) => s + l.amount, 0);
   const totalLent = loans
-    .filter((l) => l.direction === "lent")
+    .filter((l) => l.direction === "lent" && !l.settled)
     .reduce((s, l) => s + l.amount, 0);
 
   return (
-    <section className="rounded-[24px] border border-[#e6e4dd] bg-white p-5 shadow-[0_1px_2px_rgba(17,19,21,0.04)]">
+    <section
+      id="dost-borclari"
+      className="scroll-mt-24 rounded-[24px] border border-[#e6e4dd] bg-white p-5 shadow-[0_1px_2px_rgba(17,19,21,0.04)]"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
@@ -199,28 +194,43 @@ export default function PersonalLoansSection() {
         </form>
       )}
 
-      {loans.length > 0 && (
+      {loans.length === 0 ? (
+        <p className="mt-4 rounded-xl border border-dashed border-[#dcd9cf] bg-[#f7f6f2] px-4 py-3 text-center text-xs text-[#57534e]">
+          Hələ dost və ya qohum borcu yazılmayıb. Yuxarıdakı düymə ilə 5 saniyəyə əlavə et.
+        </p>
+      ) : (
         <div className="mt-4 space-y-2">
           {loans.map((loan) => (
             <div
               key={loan.id}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e6e4dd] bg-[#f7f6f2] px-3.5 py-2.5 text-xs"
+              className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs ${
+                loan.settled
+                  ? "border-[#e6e4dd] bg-[#f7f6f2]/60 opacity-65"
+                  : "border-[#e6e4dd] bg-[#f7f6f2]"
+              }`}
             >
               <div className="flex items-center gap-2.5">
                 <HandCoins
                   className={`h-4 w-4 shrink-0 ${
-                    loan.direction === "lent"
+                    loan.settled
+                      ? "text-[#78716c]"
+                      : loan.direction === "lent"
                       ? "text-[#0f5132]"
                       : "text-[#be123c]"
                   }`}
                 />
                 <div>
-                  <span className="font-semibold text-[#111315]">
+                  <span
+                    className={`font-semibold text-[#111315] ${
+                      loan.settled ? "line-through" : ""
+                    }`}
+                  >
                     {loan.personName}
                   </span>
                   <span className="ml-2 rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-[#57534e]">
-                    {loan.direction === "lent" ? "Alacağım" : "Borcum"} ·{" "}
-                    {loan.dueLabel}
+                    {loan.settled
+                      ? "Bağlandı ✓"
+                      : `${loan.direction === "lent" ? "Alacağım" : "Borcum"} · ${loan.dueLabel}`}
                   </span>
                 </div>
               </div>
@@ -228,7 +238,9 @@ export default function PersonalLoansSection() {
               <div className="flex items-center gap-2">
                 <span
                   className={`font-bold ${
-                    loan.direction === "lent"
+                    loan.settled
+                      ? "text-[#78716c] line-through"
+                      : loan.direction === "lent"
                       ? "text-[#0f5132]"
                       : "text-[#be123c]"
                   }`}
@@ -236,28 +248,46 @@ export default function PersonalLoansSection() {
                   {loan.direction === "lent" ? "+" : "-"}
                   {formatAZN(loan.amount)}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => handleCopyReminder(loan)}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#dcd9cf] bg-white px-2.5 py-1 text-[11px] font-medium text-[#44403c] hover:border-[#0f5132]/40"
-                  title="WhatsApp/Telegram üçün nəzakətli xatırlatma kopyala"
-                >
-                  {copiedId === loan.id ? (
-                    <>
-                      <Check className="h-3 w-3 text-[#0f5132]" />
-                      Kopyalandı
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3 w-3" />
-                      Xatırlat
-                    </>
-                  )}
-                </button>
+                {!loan.settled && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyReminder(loan)}
+                      className="inline-flex items-center gap-1 rounded-full border border-[#dcd9cf] bg-white px-2.5 py-1 text-[11px] font-medium text-[#44403c] hover:border-[#0f5132]/40"
+                      title="WhatsApp/Telegram üçün nəzakətli xatırlatma kopyala"
+                    >
+                      {copiedId === loan.id ? (
+                        <>
+                          <Check className="h-3 w-3 text-[#0f5132]" />
+                          Kopyalandı
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" />
+                          Xatırlat
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        persist(
+                          loans.map((l) =>
+                            l.id === loan.id ? { ...l, settled: true } : l
+                          )
+                        )
+                      }
+                      className="inline-flex items-center gap-1 rounded-full border border-[#0f5132]/30 bg-[#eef6f1] px-2.5 py-1 text-[11px] font-semibold text-[#0f5132] hover:bg-[#dff0e7]"
+                    >
+                      <Check className="h-3 w-3" />
+                      Qaytarıldı
+                    </button>
+                  </>
+                )}
                 <button
                   type="button"
                   onClick={() => persist(loans.filter((l) => l.id !== loan.id))}
-                  title="Bağlandı / Sil"
+                  title="Sil"
                   className="text-[#78716c] hover:text-[#be123c]"
                 >
                   <Trash2 className="h-3.5 w-3.5" />

@@ -106,9 +106,9 @@ const TAB_META: Record<
     icon: "/icons/3d/calendar.png",
   },
   subscriptions: {
-    eyebrow: "ABUNƏLİKLƏRİN",
-    title: "İşlətmədiyin planları",
-    accent: "dayandır",
+    eyebrow: "KOMMUNAL VƏ ABUNƏLİKLƏRİN",
+    title: "Kommunal və planlarını",
+    accent: "nəzarətdə saxla",
     icon: "/icons/3d/bell.png",
   },
   budget: {
@@ -606,13 +606,23 @@ export default function AppDashboardPage() {
     const found = debts.find((d) => d.id === id);
     if (!found) return;
     const paid = Math.min(found.balance, amount);
+    const shouldAdvanceMonth =
+      source === "calendar" || paid >= found.minPayment;
     setDebts((prev) =>
       prev
-        .map((d) =>
-          d.id === id
-            ? { ...d, balance: Number(Math.max(0, d.balance - paid).toFixed(2)) }
-            : d
-        )
+        .map((d) => {
+          if (d.id !== id) return d;
+          const nextBalance = Number(Math.max(0, d.balance - paid).toFixed(2));
+          const nextPaidMonths =
+            shouldAdvanceMonth && d.totalMonths && d.totalMonths > 0
+              ? Math.min(d.totalMonths, (d.paidMonths ?? 0) + 1)
+              : d.paidMonths;
+          return {
+            ...d,
+            balance: nextBalance,
+            paidMonths: nextPaidMonths,
+          };
+        })
         .filter((d) => d.balance > 0)
     );
     logPayment(found.name, paid, source);
@@ -926,7 +936,7 @@ export default function AppDashboardPage() {
                   ? "border border-[#0f5132]/35 bg-[#e8f4ee] text-[#0f5132] hover:bg-[#d7ebe0]"
                   : "border border-[#d97706]/40 bg-gradient-to-r from-emerald-500/20 to-amber-500/20 text-[#92400e] hover:brightness-110"
               }`}
-              title="Planlar və 3 günlük pulsuz sınaq"
+              title={`Planlar və ${TRIAL_DAYS} günlük pulsuz sınaq`}
             >
               {effectivePlan.isPro ? (
                 <Crown className="h-3.5 w-3.5 shrink-0" />
@@ -1344,6 +1354,9 @@ export default function AppDashboardPage() {
         }}
         onComplete={(income, firstDebt) => {
           setMonthlyIncome(income);
+          setTransactions([]);
+          setSubscriptions([]);
+          setPaymentHistory([]);
           if (firstDebt) {
             setDebts([
               {
@@ -1351,14 +1364,19 @@ export default function AppDashboardPage() {
                 id: `debt-${Date.now()}`,
               },
             ]);
-            setIsDemoMode(false);
             setLastPayoffNotice(
               `İlk borcun ("${firstDebt.name}") və aylıq gəlirin (${formatAZN(
                 income
               )}) qeyd edildi!`
             );
-            setTimeout(() => setLastPayoffNotice(null), 5000);
+          } else {
+            setDebts([]);
+            setLastPayoffNotice(
+              `Borcsuz büdcə rejimi hazırdır! Aylıq gəlirin: ${formatAZN(income)}.`
+            );
           }
+          setIsDemoMode(false);
+          setTimeout(() => setLastPayoffNotice(null), 5000);
           setOnboardingOpen(false);
           try {
             localStorage.setItem("sifira_onboarded_v1", "1");
@@ -1369,6 +1387,7 @@ export default function AppDashboardPage() {
       {/* 1-Tap Quick Expense FAB (Bottom-Left) */}
       <QuickExpenseFab
         roundUpStep={roundUpStep}
+        hasDebts={debts.length > 0}
         onAddTransaction={handleAddTransaction}
       />
 
